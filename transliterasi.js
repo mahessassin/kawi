@@ -54,7 +54,7 @@
   const pilihEjaan = e => (EJAAN[e] ? e : ejaanAktif);
 
   function siapkan(teks, ejaan) {
-    let t = teks.normalize('NFC').toLowerCase();
+    let t = teks.normalize('NFC').toLowerCase().replace(/(?<=^|[\s\p{L}'])\.e/gu, 'é');
     if (pilihEjaan(ejaan) === 'sehari') t = t.replace(/e/g, 'ĕ').replace(/sy/g, 'ś');
     return t
       .replace(/[əë]/g, 'ĕ').replace(/[éèêē]/g, 'e').replace(/[ôō]/g, 'o')
@@ -71,6 +71,7 @@
     const besar = (m, r) => (m[0] !== m[0].toLowerCase() ? r.toUpperCase() : r);
     return teks.normalize('NFC')
       .replace(/(?<=^|[\s\p{L}'])\.([tdnsrlmhTDNSRLMH])/gu, (m, b) => besar(b, { t: 'ṭ', d: 'ḍ', n: 'ṇ', s: 'ṣ', r: 'ṛ', l: 'ḷ', m: 'ṁ', h: 'ḥ' }[b.toLowerCase()]))
+      .replace(/(?<=^|[\s\p{L}'])\.([eE])/gu, (m, b) => (b === 'E' ? 'É' : 'é'))
       .replace(/n'y/gi, m => m.replace("'", ''))
       .replace(/aa|ii|uu/gi, m => besar(m, { aa: 'ā', ii: 'ī', uu: 'ū' }[m.toLowerCase()]));
   }

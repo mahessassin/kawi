@@ -84,6 +84,7 @@ details.turun[open]>summary{border-color:var(--aksen);background:var(--hover)}
 .panel .item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:500 14px var(--sans);color:var(--ink);background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;text-decoration:none}
 .panel .item:hover{background:var(--hover)}
 .panel .item small{display:block;font-size:12px;color:var(--soft);font-weight:400}
+.panel .item[hidden]{display:none}
 .panel .item svg{color:var(--soft);flex:none}
 .panel hr{border:0;border-top:1px solid var(--line);margin:4px 6px;width:auto}
 .panel .baris{padding:8px 10px;display:grid;gap:7px}
@@ -100,9 +101,11 @@ details.turun[open]>summary{border-color:var(--aksen);background:var(--hover)}
 
 main.ruang{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);min-height:0;padding:0}
 .tulis{overflow:auto;border-right:1px solid var(--line);background:var(--bg);padding:0 14px 120px;overscroll-behavior:contain}
-.alat-tulis{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;background:linear-gradient(var(--bg) 82%,transparent)}
+.alat-tulis{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;background:var(--bg)}
+.alat-tulis::after{content:'';position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 .alat-tulis .catat{font-size:12px;color:var(--soft);line-height:1.35;flex:1 1 100%;margin:0}
 /* KAWI-EJAAN */ .catat .cat-sehari{display:none}:root[data-ejaan=sehari] .catat .cat-ilmiah{display:none}:root[data-ejaan=sehari] .catat .cat-sehari{display:inline} /* /KAWI-EJAAN */
+/* KAWI-EJAAN */ .tabel-pintasan{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}.tabel-pintasan th{text-align:left;font:600 12px var(--sans);color:var(--soft);padding:4px 8px;border-bottom:1px solid var(--line)}.tabel-pintasan td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tabel-pintasan td:first-child{white-space:nowrap;line-height:1.9}.tabel-pintasan .jadi{font-family:var(--serif);font-size:17px;white-space:nowrap}.tabel-pintasan td:last-child{color:var(--soft);font-size:13px}.tabel-pintasan .ak{font-family:'Aksara Kawi','Noto Sans Kawi',sans-serif;font-size:1.2em}.dlg-pintasan kbd{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--hover);border:1px solid var(--line);border-radius:6px;padding:1px 6px}.cat-sehari-blok{display:none}:root[data-ejaan=sehari] .cat-sehari-blok{display:block}:root[data-ejaan=sehari] .cat-ilmiah-blok{display:none}.tbl-pintasan{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13px var(--sans);cursor:pointer}.tbl-pintasan:hover{background:var(--hover)}.tbl-pintasan svg{flex-shrink:0}.lihat-pintasan{font:inherit;font-weight:600;color:var(--aksen);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer} /* /KAWI-EJAAN */
 .seg-mati button{min-height:34px;padding:0 13px}
 .format{display:inline-flex;gap:4px}
 .format .tbl{min-width:38px;min-height:38px;padding:0 10px;font-size:15px}
@@ -237,9 +240,9 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
 .daftar-dok .info{flex:1;min-width:0}
 .daftar-dok b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .daftar-dok small{color:var(--soft);font-size:12.5px}
-.pesan{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:90;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);padding:11px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.pesan{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:90;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:11px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .pesan.tampil{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.pesan button{font:600 14px var(--sans);color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px}
+.pesan button{font:600 14px var(--sans);color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px;white-space:nowrap;flex-shrink:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Layar kecil ---------- */
@@ -301,7 +304,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
   <a class="merek" href="../" title="Kembali ke Alih aksara Kawi"><span class="aks" aria-hidden="true">𑼒</span><h1>Dokumen aksara Kawi</h1><span class="sr">, kembali ke halaman utama</span></a>
   <label class="sr" for="judul-dok">Nama dokumen</label>
   <input type="text" id="judul-dok" class="judul-dok" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Nama dokumen">
-  <span class="status" id="status" role="status"><span class="lbl-status">Tersimpan di perangkat ini</span></span>
+  <span class="status sibuk" id="status" role="status"><span class="lbl-status">Membuka dokumen…</span></span>
   <div class="kanan">
     <details class="turun" id="menu-dok">
       <summary class="tbl" aria-label="Menu dokumen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span class="lbl">Dokumen</span></summary>
@@ -309,7 +312,9 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
         <button type="button" class="item" id="dok-baru"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Dokumen baru</span></button>
         <button type="button" class="item" id="dok-daftar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Dokumen saya<small>Yang tersimpan di perangkat ini</small></span></button>
         <hr>
-        <button type="button" class="item" id="dok-simpan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Simpan ke berkas<small>Cadangan, atau untuk dipindah ke perangkat lain</small></span></button>
+        <button type="button" class="item" id="dok-simpan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Simpan ke berkas<small id="ket-simpan">Cadangan, atau untuk dipindah ke perangkat lain</small></span></button>
+        <button type="button" class="item" id="dok-simpan-baru" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/><path d="M19 3v4m-2-2h4"/></svg><span>Simpan sebagai berkas baru…</span></button>
+        <button type="button" class="item" id="dok-bagikan" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M6 11H5v9h14v-9h-1"/></svg><span>Simpan ke…<small>Google Drive, iCloud, WhatsApp, email, dan lainnya</small></span></button>
         <button type="button" class="item" id="dok-buka"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V8m0 0-4.5 4.5M12 8l4.5 4.5M5 5h14"/></svg><span>Buka dari berkas</span></button>
         <hr>
         <button type="button" class="item" id="dok-bantuan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4M12 17.2v.01"/></svg><span>Cara memakai</span></button>
@@ -347,9 +352,9 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
         <button type="button" class="tbl" data-format="tautan" title="Tautan (Ctrl/⌘ + K)" aria-label="Sisipkan tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
       </div>
       <div class="seg seg-mati" role="group" aria-label="Spasi antarkata"><button type="button" data-atur="spasi" data-nilai="0" title="Tulisan baku seperti di prasasti: kata disambung tanpa spasi">Tanpa spasi</button><button type="button" data-atur="spasi" data-nilai="1" title="Kata dipisah spasi agar mudah dibaca">Berspasi</button></div>
-      <!-- KAWI-EJAAN --><div class="seg seg-mati" role="group" aria-label="Ejaan Latin"><button type="button" data-atur="ejaan" data-nilai="ilmiah" title="Ejaan ilmiah Jawa Kuno: e = taling, ĕ = pĕpĕt">Ejaan ilmiah</button><button type="button" data-atur="ejaan" data-nilai="sehari" title="Seperti ejaan Indonesia dan Jawa modern: e = pĕpĕt, é = taling">Sehari-hari</button></div><!-- /KAWI-EJAAN -->
+      <!-- KAWI-EJAAN --><div class="seg seg-mati" role="group" aria-label="Ejaan Latin"><button type="button" data-atur="ejaan" data-nilai="ilmiah" title="Ejaan ilmiah Jawa Kuno: e = taling, ĕ = pĕpĕt">Ejaan ilmiah</button><button type="button" data-atur="ejaan" data-nilai="sehari" title="Seperti ejaan Indonesia dan Jawa modern: e = pĕpĕt, é = taling">Sehari-hari</button></div><button type="button" class="tbl-pintasan" data-pintasan title="Lihat semua pintasan mengetik" aria-label="Pintasan mengetik"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span class="lbl-pintasan">Pintasan</span></button><!-- /KAWI-EJAAN -->
       <div class="papan" id="papan" role="group" aria-label="Sisipkan huruf berdiakritik"><button type="button" data-h="ā" title="a panjang" aria-label="Sisipkan ā, a panjang">ā</button><button type="button" data-h="ī" title="i panjang" aria-label="Sisipkan ī, i panjang">ī</button><button type="button" data-h="ū" title="u panjang" aria-label="Sisipkan ū, u panjang">ū</button><button type="button" data-h="é" title="taling (sama dengan e)" aria-label="Sisipkan é, taling (sama dengan e)">é</button><button type="button" data-h="ĕ" title="pĕpĕt" aria-label="Sisipkan ĕ, pĕpĕt">ĕ</button><button type="button" data-h="ṛ" title="r vokal" aria-label="Sisipkan ṛ, r vokal">ṛ</button><button type="button" data-h="ṝ" title="r vokal panjang" aria-label="Sisipkan ṝ, r vokal panjang">ṝ</button><button type="button" data-h="ḷ" title="l vokal" aria-label="Sisipkan ḷ, l vokal">ḷ</button><button type="button" data-h="ṅ" title="nga" aria-label="Sisipkan ṅ, nga">ṅ</button><button type="button" data-h="ñ" title="nya" aria-label="Sisipkan ñ, nya">ñ</button><button type="button" data-h="ṭ" title="ṭa retrofleks" aria-label="Sisipkan ṭ, ṭa retrofleks">ṭ</button><button type="button" data-h="ḍ" title="ḍa retrofleks" aria-label="Sisipkan ḍ, ḍa retrofleks">ḍ</button><button type="button" data-h="ṇ" title="ṇa retrofleks" aria-label="Sisipkan ṇ, ṇa retrofleks">ṇ</button><button type="button" data-h="ś" title="śa (sa palatal)" aria-label="Sisipkan ś, śa (sa palatal)">ś</button><button type="button" data-h="ṣ" title="ṣa (sa retrofleks)" aria-label="Sisipkan ṣ, ṣa (sa retrofleks)">ṣ</button><button type="button" data-h="ṁ" title="cĕcak (anusvara)" aria-label="Sisipkan ṁ, cĕcak (anusvara)">ṁ</button><button type="button" data-h="ḥ" title="wignyan (visarga)" aria-label="Sisipkan ḥ, wignyan (visarga)">ḥ</button></div>
-      <p class="catat"><span class="cat-ilmiah">Ejaan ilmiah: <b>e</b> = taling, <b>ĕ</b> = pĕpĕt.</span><span class="cat-sehari">Ejaan sehari-hari: <b>e</b> = pĕpĕt, <b>é</b> = taling (ketik è juga bisa).</span> Ketikan mudah langsung berubah: <b>aa</b> → ā, <b>.t</b> → ṭ; <b>ng</b> → ṅ, <b>ny</b> → ñ. Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗.</p>
+      <p class="catat"><span class="cat-ilmiah">Ejaan ilmiah: <b>e</b> = taling, <b>ĕ</b> = pĕpĕt.</span><span class="cat-sehari">Ejaan sehari-hari: <b>e</b> = pĕpĕt, <b>.e</b> atau <b>é</b> = taling.</span> Ketikan mudah: <b>aa</b> → ā, <b>.t</b> → ṭ, <span class="cat-ilmiah"><b>sh</b> → ś, </span><b>ng</b> → ṅ, dan lainnya (<button type="button" class="lihat-pintasan" data-pintasan>lihat semua pintasan</button>). Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗.</p>
     </div>
     <div id="daftar"></div>
     <div class="tambah">
@@ -369,7 +374,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
 </main>
 
 <input type="file" id="berkas-gbr" accept="image/*" hidden>
-<input type="file" id="berkas-dok" accept=".json,application/json" hidden>
+<input type="file" id="berkas-dok" accept=".json,.txt,application/json,text/plain" hidden>
 
 <dialog id="dlg-daftar" aria-labelledby="dlg-daftar-judul">
   <div class="dlg-kepala"><h2 id="dlg-daftar-judul">Dokumen saya</h2><button type="button" class="tbl" data-tutup aria-label="Tutup">✕</button></div>
@@ -411,7 +416,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
     <h3>Gambar</h3>
     <p>Klik <b>Tambah → Gambar</b>, seret gambar ke kolom tulis, atau tempel (Ctrl/⌘ + V). Lebar, posisi, dan keterangannya bisa diatur.</p>
     <h3>Menyimpan</h3>
-    <p>Dokumen tersimpan otomatis <b>di perangkat ini saja</b> dan tidak dikirim ke mana pun. Untuk cadangan atau pindah perangkat, pakai <b>Dokumen → Simpan ke berkas</b>, lalu <b>Buka dari berkas</b> di perangkat lain.</p>
+    <p>Dokumen tersimpan otomatis <b>di perangkat ini saja</b> dan tidak dikirim ke mana pun. Untuk cadangan atau pindah perangkat, pakai <b>Dokumen → Simpan ke berkas</b>, lalu <b>Buka dari berkas</b> di perangkat lain. Di ponsel, <b>Simpan ke…</b> bisa langsung mengirim berkasnya ke Google Drive, iCloud, atau WhatsApp. Di Chrome dan Edge komputer, simpan berikutnya langsung menimpa berkas yang sama (juga dengan Ctrl/⌘ + S); taruh berkasnya di folder Google Drive atau OneDrive agar ikut tersinkron. Bila lama belum dicadangkan, halaman ini akan mengingatkan.</p>
     <h3>Mencetak dan PDF</h3>
     <p>Klik <b>Cetak</b>, lalu pilih printer atau <b>Simpan sebagai PDF</b>. Kertasnya A4.</p>
     <p>Untuk dikirim ke orang lain, simpan sebagai PDF: <b>penerima tidak perlu memasang font</b>, karena bentuk aksaranya ikut tersimpan di dalam PDF. PDF bisa dibuka di Adobe Reader, browser, atau ponsel.</p>
@@ -441,7 +446,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
   const pasDari = b => b.sel[0].map((_, i) => !!(b.pas && b.pas[i]));
   const adaIsi = b => b.jenis === 'gambar' ? !!b.gambar : b.jenis === 'tabel' ? b.sel.some(r => r.some(x => x.trim())) : !!b.teks.trim();
   const SETELAN = { spasi: false, ukuran: 18, rata: 'kiri', latin: false };
-  /* KAWI-EJAAN */ SETELAN.ejaan = (() => { try { return localStorage.getItem('aksk-ejaan') === 'sehari' ? 'sehari' : 'ilmiah'; } catch (e) { return 'ilmiah'; } })(); /* /KAWI-EJAAN */
+  /* KAWI-EJAAN */ SETELAN.ejaan = (() => { try { return localStorage.getItem('aksk-ejaan') === 'ilmiah' ? 'ilmiah' : 'sehari'; } catch (e) { return 'sehari'; } })(); /* /KAWI-EJAAN */
   const lacak = (n, d) => window.lacak?.(n, d);
   const IK = {
     naik: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>',
@@ -468,7 +473,10 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
     } catch { res(null); }
   });
   const tx = (mode, f) => new Promise((res, rej) => { const t = db.transaction('dok', mode), r = f(t.objectStore('dok')); t.oncomplete = () => res(r.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); });
-  const simpanDB = d => db ? tx('readwrite', s => s.put(d)) : Promise.reject(new Error('tanpa-db'));
+  const simpanDB = d => db ? tx('readwrite', s => s.put(d)).catch(e => {
+    // tautan berkas (Chrome/Edge) tidak bisa disimpan di browser tertentu: simpan dokumennya tanpa tautan itu
+    if (e?.name !== 'DataCloneError' || !d.berkas) throw e; const { berkas, ...x } = d; return tx('readwrite', s => s.put(x));
+  }) : Promise.reject(new Error('tanpa-db'));
   const ambilDB = id => db ? tx('readonly', s => s.get(id)) : Promise.resolve(null);
   const semuaDB = () => db ? tx('readonly', s => s.getAll()) : Promise.resolve([]);
   const hapusDB = id => db ? tx('readwrite', s => s.delete(id)) : Promise.resolve();
@@ -630,8 +638,13 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
   };
   $('berkas-gbr').addEventListener('change', e => { const f = e.target.files[0]; if (f) pasangGambar(f, targetGbr); });
 
-  // Ketik: è otomatis menjadi é (bunyi é)
-  const betulkanE = el => { if (!el.value.includes('è')) return; const p = el.selectionStart; el.value = el.value.replace(/è/g, 'é'); el.setSelectionRange(p, p); };
+  // Ketik: è dan .e otomatis menjadi é (bunyi é), kursor tetap di tempatnya
+  const betulkanE = el => {
+    const v = el.value; if (!/[èÈ]|\.[eE]/.test(v)) return;
+    const f = t => t.replace(/è/g, 'é').replace(/È/g, 'É').replace(/(^|[\s\p{L}'"(^])\.([eE])/gu, (m, a, b) => a + (b === 'E' ? 'É' : 'é'));
+    const baru = f(v); if (baru === v) return;
+    const p = f(v.slice(0, el.selectionStart)).length; el.value = baru; el.setSelectionRange(p, p);
+  };
   daftar.addEventListener('input', e => {
     const t = e.target, b = blokDari(t); if (!b) return;
     if (t.dataset.aksi === 'teks') {
@@ -841,7 +854,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
     dok = d; dok.setelan = { ...SETELAN, ...(d.setelan || {}) }; fokusId = null; ingat(d.id);
     /* KAWI-EJAAN */ if (!d.setelan || !d.setelan.ejaan) dok.setelan.ejaan = 'ilmiah'; /* /KAWI-EJAAN */
     $('judul-dok').value = d.judul || '';
-    sinkronAtur(); gambarDaftar(); gambarKertas();
+    sinkronAtur(); gambarDaftar(); gambarKertas(); segarkanMenuSimpan();
   };
   $('judul-dok').addEventListener('input', e => { dok.judul = e.target.value; simpan(); });
   $('judul-dok').addEventListener('change', e => { if (!e.target.value.trim()) { e.target.value = dok.judul = 'Dokumen tanpa judul'; simpan(); } });
@@ -875,18 +888,75 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
 
   const keDataURL = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
   const namaBerkas = s => (s || 'dokumen').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 60) || 'dokumen';
-  $('dok-simpan').addEventListener('click', async () => {
-    const isi = { format: 'dokumen-aksara-kawi', versi: 1, judul: dok.judul, setelan: dok.setelan,
-      blok: await Promise.all(dok.blok.map(async b => b.jenis === 'gambar' ? { ...b, gambar: b.gambar ? await keDataURL(b.gambar) : null } : b)) };
+  const isiBerkas = async () => JSON.stringify({ format: 'dokumen-aksara-kawi', versi: 1, judul: dok.judul, setelan: dok.setelan,
+    blok: await Promise.all(dok.blok.map(async b => b.jenis === 'gambar' ? { ...b, gambar: b.gambar ? await keDataURL(b.gambar) : null } : b)) });
+  const JENIS_BERKAS = [{ description: 'Dokumen aksara Kawi', accept: { 'application/json': ['.json'], 'text/plain': ['.txt'] } }];
+  const BISA_TIMPA = 'showSaveFilePicker' in window;
+  // Dicadangkan = waktu terakhir dokumen ditulis ke berkas; pengingat muncul bila sudah lama dan ada perubahan sesudahnya.
+  const segarkanMenuSimpan = () => {
+    const h = dok.berkas;
+    $('ket-simpan').textContent = h ? `Menimpa ${h.name}` : 'Cadangan, atau untuk dipindah ke perangkat lain';
+    $('dok-simpan-baru').hidden = !h;
+  };
+  const tandaiCadang = () => { dok.dicadangkan = Date.now(); simpanSekarang(); segarkanMenuSimpan(); };
+  const tulisKe = async h => { const w = await h.createWritable(); await w.write(await isiBerkas()); await w.close(); };
+  const simpanBaru = async () => {
+    let h; try { h = await window.showSaveFilePicker({ suggestedName: namaBerkas(dok.judul) + '.aksara-kawi.json', types: JENIS_BERKAS }); } catch { return; }
+    try { await tulisKe(h); dok.berkas = h; tandaiCadang(); pesan(`Disimpan ke ${h.name}. Simpan berikutnya langsung menimpa berkas ini.`); }
+    catch { pesan('Gagal menulis berkas.'); }
+  };
+  const simpanBerkas = async () => {
+    lacak('dokumen_simpan_berkas');
+    if (BISA_TIMPA) {
+      const h = dok.berkas;
+      if (h) {
+        try {
+          if (await h.queryPermission({ mode: 'readwrite' }) !== 'granted' && await h.requestPermission({ mode: 'readwrite' }) !== 'granted') throw new Error('izin');
+          await tulisKe(h); tandaiCadang(); pesan(`Berkas ${h.name} diperbarui.`); return;
+        } catch { /* berkas dipindah, dihapus, atau izin ditolak: pilih tempat baru */ }
+      }
+      return simpanBaru();
+    }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(isi)], { type: 'application/json' }));
+    a.href = URL.createObjectURL(new Blob([await isiBerkas()], { type: 'application/json' }));
     a.download = namaBerkas(dok.judul) + '.aksara-kawi.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    lacak('dokumen_simpan_berkas'); pesan('Berkas disimpan ke folder unduhan.');
+    tandaiCadang(); pesan('Berkas disimpan ke folder unduhan.');
+  };
+  $('dok-simpan').addEventListener('click', simpanBerkas);
+  $('dok-simpan-baru').addEventListener('click', () => { lacak('dokumen_simpan_berkas_baru'); simpanBaru(); });
+
+  // Simpan ke… : lembar berbagi bawaan (ponsel, Safari). JSON tidak selalu boleh dibagikan, jadi .txt sebagai cadangan.
+  const berkasBagi = async () => {
+    const isi = await isiBerkas(), n = namaBerkas(dok.judul) + '.aksara-kawi';
+    for (const [ext, type] of [['.json', 'application/json'], ['.txt', 'text/plain']]) { const f = new File([isi], n + ext, { type }); if (navigator.canShare?.({ files: [f] })) return f; }
+    return null;
+  };
+  let siapBagi = null;
+  try { $('dok-bagikan').hidden = BISA_TIMPA || !navigator.canShare?.({ files: [new File(['{}'], 'a.txt', { type: 'text/plain' })] }); } catch {}
+  $('dok-bagikan').addEventListener('click', async () => {
+    const f = siapBagi?.diubah === dok.diubah ? siapBagi.f : await berkasBagi(); siapBagi = null;
+    if (!f) return simpanBerkas();
+    try { await navigator.share({ files: [f], title: dok.judul }); lacak('dokumen_bagikan'); tandaiCadang(); }
+    catch (e) {
+      if (e.name === 'NotAllowedError') { siapBagi = { f, diubah: dok.diubah }; pesan('Berkas sudah disiapkan. Ketuk Simpan ke… sekali lagi.'); }
+      else if (e.name !== 'AbortError') pesan('Menu berbagi tidak bisa dibuka. Pakai Simpan ke berkas.');
+    }
   });
-  $('dok-buka').addEventListener('click', () => { $('berkas-dok').value = ''; $('berkas-dok').click(); });
-  $('berkas-dok').addEventListener('change', async e => {
-    const f = e.target.files[0]; if (!f) return;
+
+  const ingatkanCadang = () => {
+    if (!db || !dok.blok.some(adaIsi)) return;
+    if (!dok.mulai) { dok.mulai = Date.now(); return; }
+    const hari = Math.floor((Date.now() - (dok.dicadangkan || dok.mulai)) / 864e5);
+    if (hari < 3 || dok.diubah - (dok.dicadangkan || 0) < 5000) return;
+    pesan(dok.dicadangkan ? `Sudah ${hari} hari sejak dokumen ini terakhir disimpan ke berkas.` : 'Dokumen ini belum pernah disimpan ke berkas cadangan.', 'Simpan sekarang', simpanBerkas);
+  };
+  $('dok-buka').addEventListener('click', async () => {
+    if ('showOpenFilePicker' in window) { let h; try { [h] = await window.showOpenFilePicker({ types: JENIS_BERKAS }); } catch { return; } return bukaBerkas(await h.getFile(), h); }
+    $('berkas-dok').value = ''; $('berkas-dok').click();
+  });
+  $('berkas-dok').addEventListener('change', e => { const f = e.target.files[0]; if (f) bukaBerkas(f); });
+  const bukaBerkas = async (f, h) => {
     try {
       const isi = JSON.parse(await f.text());
       if (isi.format !== 'dokumen-aksara-kawi' || !Array.isArray(isi.blok)) throw new Error();
@@ -903,10 +973,10 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
         return { id: idBaru(), jenis: j, gambar: g, lebar: [25, 50, 75, 100].includes(b.lebar) ? b.lebar : 100, rata: ['kiri', 'tengah', 'kanan'].includes(b.rata) ? b.rata : 'tengah', ket: String(b.ket || '') };
       }));
       if (tSimpan) await simpanSekarang();
-      muat({ id: idBaru(), judul: String(isi.judul || f.name.replace(/\.aksara-kawi\.json$|\.json$/i, '')), diubah: Date.now(), setelan: isi.setelan || {}, blok: blok.length ? blok : [{ id: idBaru(), jenis: 'paragraf', teks: '' }] });
+      muat({ id: idBaru(), judul: String(isi.judul || f.name.replace(/\.aksara-kawi\.(json|txt)$|\.(json|txt)$/i, '')), diubah: Date.now(), dicadangkan: Date.now(), ...(h ? { berkas: h } : {}), setelan: isi.setelan || {}, blok: blok.length ? blok : [{ id: idBaru(), jenis: 'paragraf', teks: '' }] });
       await simpanSekarang(); pesan('Dokumen dibuka dan disimpan di perangkat ini.');
     } catch { pesan('Berkas ini bukan dokumen aksara Kawi yang dikenali.'); }
-  });
+  };
   $('dok-salin').addEventListener('click', async () => {
     const A = x => alihAksara(x, { pasangan: true, spasi: !!dok.setelan.spasi });
     const teks = dok.blok.filter(b => b.jenis !== 'gambar' && adaIsi(b)).map(b => b.jenis === 'tabel' ? b.sel.filter(r => r.some(x => x.trim())).map(r => r.map(x => A(polos(x))).join('\t')).join('\n') : LIST[b.jenis] ? butir(b.teks).map((x, i) => (b.jenis === 'nomor' ? A(String(i + 1)) : '•') + ' ' + A(polos(x))).join('\n') : A(polos(b.teks))).join('\n\n');
@@ -921,7 +991,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
   addEventListener('afterprint', () => { document.title = judulAsli; pasKertas(); });
   $('cetak').addEventListener('click', () => { lacak('dokumen_cetak'); print(); });
   document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); simpanSekarang().then(() => pesan('Tersimpan otomatis di perangkat ini. Untuk berkas cadangan: Dokumen → Simpan ke berkas.')); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (dok.berkas) { simpanBerkas(); return; } simpanSekarang().then(() => pesan('Tersimpan otomatis di perangkat ini. Untuk berkas cadangan: Dokumen → Simpan ke berkas.')); }
   });
   const penuh = $('layar-penuh');
   if (document.fullscreenEnabled) {
@@ -939,7 +1009,12 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
 
   // ---------- Mulai ----------
   (async () => {
+    // Firefox dengan banyak data situs bisa lama menyiapkan penyimpanan; tampilkan lama tunggu dan kunci kolom Tulis sampai dokumen siap.
+    const t0 = performance.now(), dtk = () => ((performance.now() - t0) / 1000).toFixed(1);
+    tulis.inert = true;
+    const jam = setInterval(() => status(`Membuka dokumen… ${Math.round((performance.now() - t0) / 1000)} dtk`, 'sibuk'), 1000);
     db = await bukaDB();
+    console.info(`[dokumen] penyimpanan browser siap setelah ${dtk()} dtk`);
     navigator.storage?.persist?.().catch(() => {});
     let d = null;
     if (db) {
@@ -948,23 +1023,29 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
     }
     const pertama = !d;
     muat(d || dokumenBaru(true));
+    clearInterval(jam); tulis.inert = false;
+    console.info(`[dokumen] dokumen tampil setelah ${dtk()} dtk`);
     if (!db) status('Browser ini tidak bisa menyimpan. Simpan ke berkas.', 'gagal');
     else if (pertama) simpanSekarang();
+    else status('Tersimpan di perangkat ini');
+    setTimeout(ingatkanCadang, 2500);
     document.fonts?.ready.then(pasKertas);
   })();
 })();
 </script>
 <!-- KAWI-EJAAN -->
+<dialog id="dlg-pintasan" class="dlg-pintasan" aria-labelledby="dlg-pintasan-judul"><div class="dlg-kepala"><h2 id="dlg-pintasan-judul">Pintasan mengetik</h2><form method="dialog"><button class="tbl tutup-pintasan" aria-label="Tutup">✕</button></form></div><div class="dlg-isi"><h3>Langsung berubah saat diketik</h3><p>Huruf di kotak tulisan langsung diganti, kursor tetap di tempatnya. Huruf besar tetap besar (<kbd>Aa</kbd> → Ā).</p><table class="tabel-pintasan"><thead><tr><th>Ketik</th><th>Jadi</th><th>Keterangan</th></tr></thead><tbody><tr><td><kbd>.e</kbd></td><td class="jadi">é</td><td>taling, misalnya <i>d.esa</i> → <i>désa</i>; berlaku di kedua ejaan</td></tr><tr><td><kbd>aa ii uu</kbd></td><td class="jadi">ā ī ū</td><td>vokal panjang</td></tr><tr><td><kbd>.t .d .n</kbd></td><td class="jadi">ṭ ḍ ṇ</td><td>konsonan retrofleks (ta, da, na murdha)</td></tr><tr><td><kbd>.s</kbd></td><td class="jadi">ṣ</td><td>sa murdha</td></tr><tr><td><kbd>sh</kbd></td><td class="jadi">ś</td><td>sa talawya; hanya di ejaan ilmiah</td></tr><tr><td><kbd>.r</kbd></td><td class="jadi">ṛ</td><td>vokal r (pa cĕrĕk); ketik dua kali untuk ṝ</td></tr><tr><td><kbd>.l</kbd></td><td class="jadi">ḷ</td><td>vokal l (nga lĕlĕt)</td></tr><tr><td><kbd>.m</kbd></td><td class="jadi">ṁ</td><td>cecak (anuswara)</td></tr><tr><td><kbd>.h</kbd></td><td class="jadi">ḥ</td><td>wignyan (wisarga)</td></tr><tr><td><kbd>è · ë ə</kbd></td><td class="jadi">é · ĕ</td><td>bila keyboard Anda punya huruf ini (di ponsel: tekan lama <kbd>e</kbd>)</td></tr></tbody></table><div class="cat-ilmiah-blok"><h3>Ejaan ilmiah</h3><table class="tabel-pintasan"><thead><tr><th>Ketik</th><th>Jadi</th><th>Keterangan</th></tr></thead><tbody><tr><td><kbd>e</kbd></td><td class="jadi">é</td><td>taling, seperti di kamus dan terbitan prasasti</td></tr><tr><td><kbd>ĕ</kbd></td><td class="jadi">ĕ</td><td>pĕpĕt: pakai tombol ĕ, atau ketik ë</td></tr></tbody></table></div><h3>Dibaca langsung</h3><p>Tulisannya tidak berubah, tetapi aksaranya sudah benar.</p><table class="tabel-pintasan"><thead><tr><th>Ketik</th><th>Jadi</th><th>Keterangan</th></tr></thead><tbody><tr><td><kbd>ng</kbd></td><td class="jadi">ṅ</td><td>nga; di akhir suku kata menjadi cecak</td></tr><tr><td><kbd>ny</kbd></td><td class="jadi">ñ</td><td>nya</td></tr><tr><td><kbd>n'g n'y</kbd></td><td class="jadi">n + g, n + y</td><td>tanda ' memisahkan huruf yang bukan satu bunyi</td></tr><tr><td><kbd>kh gh ch jh</kbd><br><kbd>th dh ph bh</kbd></td><td class="jadi">beraspirat</td><td>konsonan mahaprana, misalnya <i>bhakti</i>, <i>dharma</i></td></tr><tr><td><kbd>ai</kbd></td><td class="jadi">ai</td><td>aikara (diftong)</td></tr><tr><td><kbd>ê ē · ô ō</kbd></td><td class="jadi">é · o</td><td>tidak perlu diketik; dikenali bila menempel teks dari kamus atau terbitan lain</td></tr><tr><td><kbd>x</kbd></td><td class="jadi">ks</td><td></td></tr><tr><td><kbd>v f z q</kbd></td><td class="jadi">w p j k</td><td>huruf serapan dibaca dengan bunyi terdekat</td></tr></tbody></table><div class="cat-sehari-blok"><h3>Ejaan sehari-hari (bawaan)</h3><table class="tabel-pintasan"><thead><tr><th>Ketik</th><th>Jadi</th><th>Keterangan</th></tr></thead><tbody><tr><td><kbd>e</kbd></td><td class="jadi">ĕ</td><td>pĕpĕt, seperti ejaan Indonesia: <i>sekar</i>, <i>kembang</i></td></tr><tr><td><kbd>.e é</kbd></td><td class="jadi">é</td><td>taling: <i>d.esa</i> atau <i>désa</i></td></tr><tr><td><kbd>sy</kbd></td><td class="jadi">ś</td><td>sa talawya; <kbd>sh</kbd> tidak diubah</td></tr><tr><td><kbd>dh th</kbd></td><td class="jadi">dh th</td><td>tetap beraspirat, supaya <i>dharma</i> tetap benar</td></tr></tbody></table></div><h3>Angka dan tanda baca</h3><table class="tabel-pintasan"><thead><tr><th>Ketik</th><th>Jadi</th><th>Keterangan</th></tr></thead><tbody><tr><td><kbd>0–9</kbd></td><td class="jadi">angka Kawi</td><td>misalnya 1948 → <span class="ak">𑽑𑽙𑽔𑽘</span></td></tr><tr><td><kbd>,</kbd></td><td class="jadi"><span class="ak">𑽃</span></td><td>danda (carik)</td></tr><tr><td><kbd>.</kbd></td><td class="jadi"><span class="ak">𑽄</span></td><td>danda ganda (pada lingsa)</td></tr><tr><td><kbd>! ? ; :</kbd></td><td class="jadi">! ? ; :</td><td>tidak diubah</td></tr><tr><td><kbd>a i u é o …</kbd></td><td class="jadi">aksara swara</td><td>vokal di awal kata ditulis dengan aksara swara</td></tr></tbody></table></div></dialog>
 <script>
 {
   // Ketikan mudah langsung diganti huruf berdiakritik di kotak tulisan, kursor tetap di tempatnya:
-  // aa ii uu → ā ī ū, .t .d .n .s .r .l .m .h → ṭ ḍ ṇ ṣ ṛ ḷ ṁ ḥ, è → é, ə ë → ĕ, dan (ejaan ilmiah) sh → ś
+  // aa ii uu → ā ī ū, .t .d .n .s .r .l .m .h → ṭ ḍ ṇ ṣ ṛ ḷ ṁ ḥ, .e dan è → é, ə ë → ĕ, dan (ejaan ilmiah) sh → ś
   const TITIK = { t: 'ṭ', d: 'ḍ', n: 'ṇ', s: 'ṣ', r: 'ṛ', l: 'ḷ', m: 'ṁ', h: 'ḥ' };
   const PANJANG = { a: 'ā', i: 'ī', u: 'ū' };
   const besar = (a, r) => (a !== a.toLowerCase() ? r.toUpperCase() : r);
   const ATURAN = [
     [/([aiu])([aiu])$/i, (m, a, b) => (a.toLowerCase() === b.toLowerCase() ? besar(a, PANJANG[a.toLowerCase()]) : m)],
     [/(^|[\s\p{L}'"(])\.([tdnsrlmh])$/iu, (m, a, b) => a + besar(b, TITIK[b.toLowerCase()])],
+    [/(^|[\s\p{L}'"(])\.([eE])$/u, (m, a, b) => a + (b === 'E' ? 'É' : 'é')],
     [/[èÈ]$/, m => (m === 'È' ? 'É' : 'é')],
     [/[əëƏË]$/, m => (m === m.toLowerCase() ? 'ĕ' : 'Ĕ')],
     [/(s)(h)$/i, (m, a) => (window.AksaraKawi?.ejaan === 'sehari' ? m : besar(a, 'ś'))]
@@ -982,6 +1063,12 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
       break;
     }
   }, true);
+  // Modal daftar semua pintasan: dibuka dari tautan [data-pintasan], ditutup juga dengan klik di luar kotaknya
+  const dlg = document.getElementById('dlg-pintasan');
+  if (dlg) document.addEventListener('click', e => {
+    if (e.target.closest?.('[data-pintasan]')) { dlg.showModal(); window.lacak?.('pintasan_buka'); }
+    else if (e.target === dlg) dlg.close();
+  });
 }
 </script>
 <!-- /KAWI-EJAAN -->

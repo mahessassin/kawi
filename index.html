@@ -397,8 +397,11 @@ select:focus-visible{outline:2px solid var(--aksen);outline-offset:3px}
 .e-cepat{display:none}
 .lbl-baris{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .lbl-alat{display:flex;gap:8px;align-items:center}
-.seg-ejaan button{min-height:30px;padding:0 11px;font-size:12.5px}
+.seg-ejaan button{min-height:30px;padding:0 11px;font-size:12.5px}.lbl-alat .tbl-pintasan{min-height:30px;padding:0 11px;font-size:12.5px}
+.lbl-alat button{white-space:nowrap}
+@media(max-width:440px){.lbl-alat .tbl-pintasan{padding:0 9px}.lbl-alat .lbl-pintasan{display:none}}
 .cat-sehari{display:none}:root[data-ejaan=sehari] .cat-ilmiah{display:none}:root[data-ejaan=sehari] .cat-sehari{display:inline}
+.tabel-pintasan{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}.tabel-pintasan th{text-align:left;font:600 12px var(--sans);color:var(--soft);padding:4px 8px;border-bottom:1px solid var(--line)}.tabel-pintasan td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tabel-pintasan td:first-child{white-space:nowrap;line-height:1.9}.tabel-pintasan .jadi{font-family:var(--serif);font-size:17px;white-space:nowrap}.tabel-pintasan td:last-child{color:var(--soft);font-size:13px}.tabel-pintasan .ak{font-family:'Aksara Kawi','Noto Sans Kawi',sans-serif;font-size:1.2em}.dlg-pintasan kbd{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--hover);border:1px solid var(--line);border-radius:6px;padding:1px 6px}.cat-sehari-blok{display:none}:root[data-ejaan=sehari] .cat-sehari-blok{display:block}:root[data-ejaan=sehari] .cat-ilmiah-blok{display:none}.tbl-pintasan{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13px var(--sans);cursor:pointer}.tbl-pintasan:hover{background:var(--hover)}.tbl-pintasan svg{flex-shrink:0}.lihat-pintasan{font:inherit;font-weight:600;color:var(--aksen);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}.dlg-pintasan{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 40px);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}.dlg-pintasan::backdrop{background:rgba(30,18,12,.45)}.dlg-pintasan .dlg-kepala{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 10px;position:sticky;top:0;background:var(--card);z-index:1}.dlg-pintasan h2{font:500 28px var(--serif);margin:0}.dlg-pintasan form{margin:0}.tutup-pintasan{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}.tutup-pintasan:hover{background:var(--hover)}.dlg-pintasan .dlg-isi{padding:0 20px 20px;font-size:14.5px;line-height:1.6}.dlg-pintasan h3{font:600 15px var(--sans);margin:14px 0 4px}.dlg-pintasan p{margin:0 0 6px;color:var(--soft);font-size:13.5px}
 .papan{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 .papan button{min-width:40px;min-height:36px;padding:0 10px;font:400 20px/1 var(--serif);color:var(--aksen);background:var(--hover);border-color:var(--line)}
 .papan button:hover{border-color:var(--aksen)}
@@ -712,7 +715,7 @@ section.tanya{padding:clamp(48px,7vw,96px) 0 clamp(24px,4vw,48px)}
       </div>
     </div>
     <div class="kolom">
-      <div class="lbl-baris"><label class="lbl" for="latin" id="lbl-kiri">Tulisan Latin</label><span class="lbl-alat"><span class="seg seg-ejaan" id="ejaan" role="group" aria-label="Ejaan Latin"><button type="button" data-ejaan="ilmiah" aria-pressed="true" title="Ejaan ilmiah Jawa Kuno: e = taling, ĕ = pĕpĕt">Ilmiah</button><button type="button" data-ejaan="sehari" aria-pressed="false" title="Seperti ejaan Indonesia dan Jawa modern: e = pĕpĕt, é = taling">Sehari-hari</button></span><button type="button" id="hapus-hp" class="e-cepat kosong-cepat">Kosongkan</button></span></div>
+      <div class="lbl-baris"><label class="lbl" for="latin" id="lbl-kiri">Tulisan Latin</label><span class="lbl-alat"><span class="seg seg-ejaan" id="ejaan" role="group" aria-label="Ejaan Latin"><button type="button" data-ejaan="ilmiah" aria-pressed="false" title="Ejaan ilmiah Jawa Kuno: e = taling, ĕ = pĕpĕt">Ilmiah</button><button type="button" data-ejaan="sehari" aria-pressed="true" title="Seperti ejaan Indonesia dan Jawa modern: e = pĕpĕt, é = taling">Sehari-hari</button></span><button type="button" class="tbl-pintasan" data-pintasan title="Lihat semua pintasan mengetik" aria-label="Pintasan mengetik"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span class="lbl-pintasan">Pintasan</span></button><button type="button" id="hapus-hp" class="e-cepat kosong-cepat">Kosongkan</button></span></div>
       <textarea id="latin" spellcheck="false" autocomplete="off">Swasti śrī śakawarṣātīta.
 Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
       <div class="papan hanya-maju" id="papan" role="group" aria-label="Sisipkan huruf berdiakritik"><button type="button" data-h="ā" title="a panjang" aria-label="ā, a panjang">ā</button><button type="button" data-h="ī" title="i panjang" aria-label="ī, i panjang">ī</button><button type="button" data-h="ū" title="u panjang" aria-label="ū, u panjang">ū</button><button type="button" data-h="é" title="taling (sama dengan e)" aria-label="é, taling (sama dengan e)">é</button><button type="button" data-h="ĕ" title="pĕpĕt" aria-label="ĕ, pĕpĕt">ĕ</button><button type="button" data-h="ṛ" title="r vokal (pa cĕrĕk)" aria-label="ṛ, r vokal (pa cĕrĕk)">ṛ</button><button type="button" data-h="ṝ" title="r vokal panjang" aria-label="ṝ, r vokal panjang">ṝ</button><button type="button" data-h="ḷ" title="l vokal (nga lĕlĕt)" aria-label="ḷ, l vokal (nga lĕlĕt)">ḷ</button><button type="button" data-h="ṅ" title="nga" aria-label="ṅ, nga">ṅ</button><button type="button" data-h="ñ" title="nya" aria-label="ñ, nya">ñ</button><button type="button" data-h="ṭ" title="ṭa retrofleks" aria-label="ṭ, ṭa retrofleks">ṭ</button><button type="button" data-h="ḍ" title="ḍa retrofleks" aria-label="ḍ, ḍa retrofleks">ḍ</button><button type="button" data-h="ṇ" title="ṇa retrofleks" aria-label="ṇ, ṇa retrofleks">ṇ</button><button type="button" data-h="ś" title="śa (sa palatal)" aria-label="ś, śa (sa palatal)">ś</button><button type="button" data-h="ṣ" title="ṣa (sa retrofleks)" aria-label="ṣ, ṣa (sa retrofleks)">ṣ</button><button type="button" data-h="ṁ" title="cĕcak (anusvara)" aria-label="ṁ, cĕcak (anusvara)">ṁ</button><button type="button" data-h="ḥ" title="wignyan (visarga)" aria-label="ḥ, wignyan (visarga)">ḥ</button></div>
@@ -722,7 +725,7 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
       </div>
       <div class="row contoh" id="contoh" aria-label="Contoh"></div>
       <p class="cat hanya-balik">Tempel tulisan aksara Kawi di sini. Hasilnya mengikuti ejaan yang dipilih: ilmiah (ĕ untuk pĕpĕt) atau sehari-hari (e untuk pĕpĕt, é untuk taling).</p>
-      <p class="cat hanya-maju"><span class="cat-ilmiah">Ejaan ilmiah Jawa Kuno: <b>e</b> = taling, <b>ĕ</b> = pĕpĕt, <b>o</b> = taling tarung.</span><span class="cat-sehari">Ejaan sehari-hari: <b>e</b> = pĕpĕt, <b>é</b> = taling (ketik è juga bisa), <b>o</b> = taling tarung, <b>sy</b> = ś.</span> Ketikan mudah langsung berubah saat diketik: <b>aa ii uu</b> → ā ī ū, <b>.t .d .n .s .r .m .h</b> → ṭ ḍ ṇ ṣ ṛ ṁ ḥ; <b>ng</b> → ṅ, <b>ny</b> → ñ (<b>n'y</b> untuk n + y), <b>sh</b> → ś, atau pakai tombol huruf di atas. Vokal di awal kata ditulis dengan aksara swara. Koma dan titik menjadi danda <span class="aks">𑽃</span> dan danda ganda <span class="aks">𑽄</span>.</p>
+      <p class="cat hanya-maju"><span class="cat-ilmiah">Ejaan ilmiah Jawa Kuno: <b>e</b> = taling, <b>ĕ</b> = pĕpĕt, <b>o</b> = taling tarung.</span><span class="cat-sehari">Ejaan sehari-hari: <b>e</b> = pĕpĕt, <b>.e</b> atau <b>é</b> = taling, <b>o</b> = taling tarung, <b>sy</b> = ś.</span> Ketikan mudah: <b>aa</b> → ā, <b>.t</b> → ṭ, <b>.s</b> → ṣ, <span class="cat-ilmiah"><b>sh</b> → ś, </span><b>ng</b> → ṅ, <b>ny</b> → ñ, dan lainnya (<button type="button" class="lihat-pintasan" data-pintasan>lihat semua pintasan</button>), atau pakai tombol huruf di atas. Vokal di awal kata ditulis dengan aksara swara. Koma dan titik menjadi danda <span class="aks">𑽃</span> dan danda ganda <span class="aks">𑽄</span>.</p>
     </div>
     <div class="kolom">
       <div class="lbl lbl-hasil"><span><span id="lbl-kanan">Aksara Kawi</span> <span class="aks hanya-maju" aria-hidden="true">𑼄𑼒𑽂𑼱𑼬 𑼒𑼮𑼶</span></span>
@@ -1146,7 +1149,7 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
   $('g-pasangan').innerHTML = KONS.map(l => tile('◌' + K(0x11F42) + WYANJANA[l], l + 'a')).join('');
   const SANDHANGAN = [['kā', 'tarung'], ['ki', 'wulu'], ['kī', 'wulu dirgha'], ['ku', 'suku'], ['kū', 'suku dirgha'], ['kṛ', 'ṛ'], ['kṝ', 'ṛ panjang'],
     ['ke', 'taling'], ['kai', 'dirgha mure'], ['ko', 'taling tarung'], ['kĕ', 'pĕpĕt'], ['kaṁ', 'cĕcak'], ['kam̐', 'ardhacandra'], ['kah', 'wignyan'], ['kar', 'layar'], ['k', 'pangkon']];
-  $('g-sandhangan').innerHTML = SANDHANGAN.map(([l, n]) => tile(l === 'kar' ? K(0x11F12) + K(0x11F02) + '◌' : alihAksara(l), l, n, l === 'kar' ? 'kar' : l)).join('')
+  $('g-sandhangan').innerHTML = SANDHANGAN.map(([l, n]) => tile(l === 'kar' ? K(0x11F12) + K(0x11F02) + '◌' : alihAksara(l, { ejaan: 'ilmiah' }), l, n, l === 'kar' ? 'kar' : l)).join('')
     // Tarung bentuk lain: hanya variasi tulisan, tidak punya ejaan Latin sendiri
     + tile(K(0x11F12) + K(0x11F35), 'kā', 'tarung bentuk lain', '');
   $('g-angka').innerHTML = [...Array(10)].map((_, i) => tile(K(0x11F50 + i), String(i))).join('');
@@ -1183,15 +1186,16 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
   };
   tombolEjaan.forEach(b => b.addEventListener('click', () => { setEjaan(b.dataset.ejaan); window.lacak?.('ejaan', { ejaan: b.dataset.ejaan }); }));
   window.pilihEjaan = e => { if (e !== window.AksaraKawi.ejaan) setEjaan(e); };
-  setEjaan(ambil('ejaan') === 'sehari' ? 'sehari' : 'ilmiah');
+  setEjaan(ambil('ejaan') === 'ilmiah' ? 'ilmiah' : 'sehari');
   $('m-rapat').addEventListener('click', () => setSpasi(false));
   $('ukuran').addEventListener('input', e => { setUkuran(e.target.value); simpan('ukuran-2', e.target.value); });
-  // è otomatis menjadi é, kursor tetap di tempatnya
+  // è dan .e otomatis menjadi é, kursor tetap di tempatnya
   const ganti_e = el => {
-    if (!/[èÈ]/.test(el.value)) return;
-    const a = el.selectionStart, b = el.selectionEnd;
-    el.value = el.value.replace(/è/g, 'é').replace(/È/g, 'É');
-    el.setSelectionRange(a, b);
+    const v = el.value; if (!/[èÈ]|\.[eE]/.test(v)) return;
+    const f = t => t.replace(/è/g, 'é').replace(/È/g, 'É').replace(/(^|[\s\p{L}'"(^])\.([eE])/gu, (m, a, b) => a + (b === 'E' ? 'É' : 'é'));
+    const baru = f(v); if (baru === v) return;
+    const a = f(v.slice(0, el.selectionStart)).length, b = f(v.slice(0, el.selectionEnd)).length;
+    el.value = baru; el.setSelectionRange(a, b);
   };
   window.gantiE = ganti_e;
   latin.addEventListener('input', () => { if (arah === 'maju') ganti_e(latin); tulis(); });
@@ -2408,16 +2412,18 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<dialog id="dlg-pintasan" class="dlg-pintasan" aria-labelledby="dlg-pintasan-judul"><div class="dlg-kepala"><h2 id="dlg-pintasan-judul">Pintasan mengetik</h2><form method="dialog"><button class="tbl tutup-pintasan" aria-label="Tutup">✕</button></form></div><div class="dlg-isi"><h3>Langsung berubah saat diketik</h3><p>Huruf di kotak tulisan langsung diganti, kursor tetap di tempatnya. Huruf besar tetap besar (<kbd>Aa</kbd> → Ā).</p><table class="tabel-pintasan"><thead><tr><th>Ketik</th><th>Jadi</th><th>Keterangan</th></tr></thead><tbody><tr><td><kbd>.e</kbd></td><td class="jadi">é</td><td>taling, misalnya <i>d.esa</i> → <i>désa</i>; berlaku di kedua ejaan</td></tr><tr><td><kbd>aa ii uu</kbd></td><td class="jadi">ā ī ū</td><td>vokal panjang</td></tr><tr><td><kbd>.t .d .n</kbd></td><td class="jadi">ṭ ḍ ṇ</td><td>konsonan retrofleks (ta, da, na murdha)</td></tr><tr><td><kbd>.s</kbd></td><td class="jadi">ṣ</td><td>sa murdha</td></tr><tr><td><kbd>sh</kbd></td><td class="jadi">ś</td><td>sa talawya; hanya di ejaan ilmiah</td></tr><tr><td><kbd>.r</kbd></td><td class="jadi">ṛ</td><td>vokal r (pa cĕrĕk); ketik dua kali untuk ṝ</td></tr><tr><td><kbd>.l</kbd></td><td class="jadi">ḷ</td><td>vokal l (nga lĕlĕt)</td></tr><tr><td><kbd>.m</kbd></td><td class="jadi">ṁ</td><td>cecak (anuswara)</td></tr><tr><td><kbd>.h</kbd></td><td class="jadi">ḥ</td><td>wignyan (wisarga)</td></tr><tr><td><kbd>è · ë ə</kbd></td><td class="jadi">é · ĕ</td><td>bila keyboard Anda punya huruf ini (di ponsel: tekan lama <kbd>e</kbd>)</td></tr></tbody></table><div class="cat-ilmiah-blok"><h3>Ejaan ilmiah</h3><table class="tabel-pintasan"><thead><tr><th>Ketik</th><th>Jadi</th><th>Keterangan</th></tr></thead><tbody><tr><td><kbd>e</kbd></td><td class="jadi">é</td><td>taling, seperti di kamus dan terbitan prasasti</td></tr><tr><td><kbd>ĕ</kbd></td><td class="jadi">ĕ</td><td>pĕpĕt: pakai tombol ĕ, atau ketik ë</td></tr></tbody></table></div><h3>Dibaca langsung</h3><p>Tulisannya tidak berubah, tetapi aksaranya sudah benar.</p><table class="tabel-pintasan"><thead><tr><th>Ketik</th><th>Jadi</th><th>Keterangan</th></tr></thead><tbody><tr><td><kbd>ng</kbd></td><td class="jadi">ṅ</td><td>nga; di akhir suku kata menjadi cecak</td></tr><tr><td><kbd>ny</kbd></td><td class="jadi">ñ</td><td>nya</td></tr><tr><td><kbd>n'g n'y</kbd></td><td class="jadi">n + g, n + y</td><td>tanda ' memisahkan huruf yang bukan satu bunyi</td></tr><tr><td><kbd>kh gh ch jh</kbd><br><kbd>th dh ph bh</kbd></td><td class="jadi">beraspirat</td><td>konsonan mahaprana, misalnya <i>bhakti</i>, <i>dharma</i></td></tr><tr><td><kbd>ai</kbd></td><td class="jadi">ai</td><td>aikara (diftong)</td></tr><tr><td><kbd>ê ē · ô ō</kbd></td><td class="jadi">é · o</td><td>tidak perlu diketik; dikenali bila menempel teks dari kamus atau terbitan lain</td></tr><tr><td><kbd>x</kbd></td><td class="jadi">ks</td><td></td></tr><tr><td><kbd>v f z q</kbd></td><td class="jadi">w p j k</td><td>huruf serapan dibaca dengan bunyi terdekat</td></tr></tbody></table><div class="cat-sehari-blok"><h3>Ejaan sehari-hari (bawaan)</h3><table class="tabel-pintasan"><thead><tr><th>Ketik</th><th>Jadi</th><th>Keterangan</th></tr></thead><tbody><tr><td><kbd>e</kbd></td><td class="jadi">ĕ</td><td>pĕpĕt, seperti ejaan Indonesia: <i>sekar</i>, <i>kembang</i></td></tr><tr><td><kbd>.e é</kbd></td><td class="jadi">é</td><td>taling: <i>d.esa</i> atau <i>désa</i></td></tr><tr><td><kbd>sy</kbd></td><td class="jadi">ś</td><td>sa talawya; <kbd>sh</kbd> tidak diubah</td></tr><tr><td><kbd>dh th</kbd></td><td class="jadi">dh th</td><td>tetap beraspirat, supaya <i>dharma</i> tetap benar</td></tr></tbody></table></div><h3>Angka dan tanda baca</h3><table class="tabel-pintasan"><thead><tr><th>Ketik</th><th>Jadi</th><th>Keterangan</th></tr></thead><tbody><tr><td><kbd>0–9</kbd></td><td class="jadi">angka Kawi</td><td>misalnya 1948 → <span class="ak">𑽑𑽙𑽔𑽘</span></td></tr><tr><td><kbd>,</kbd></td><td class="jadi"><span class="ak">𑽃</span></td><td>danda (carik)</td></tr><tr><td><kbd>.</kbd></td><td class="jadi"><span class="ak">𑽄</span></td><td>danda ganda (pada lingsa)</td></tr><tr><td><kbd>! ? ; :</kbd></td><td class="jadi">! ? ; :</td><td>tidak diubah</td></tr><tr><td><kbd>a i u é o …</kbd></td><td class="jadi">aksara swara</td><td>vokal di awal kata ditulis dengan aksara swara</td></tr></tbody></table></div></dialog>
 <script>
 {
   // Ketikan mudah langsung diganti huruf berdiakritik di kotak tulisan, kursor tetap di tempatnya:
-  // aa ii uu → ā ī ū, .t .d .n .s .r .l .m .h → ṭ ḍ ṇ ṣ ṛ ḷ ṁ ḥ, è → é, ə ë → ĕ, dan (ejaan ilmiah) sh → ś
+  // aa ii uu → ā ī ū, .t .d .n .s .r .l .m .h → ṭ ḍ ṇ ṣ ṛ ḷ ṁ ḥ, .e dan è → é, ə ë → ĕ, dan (ejaan ilmiah) sh → ś
   const TITIK = { t: 'ṭ', d: 'ḍ', n: 'ṇ', s: 'ṣ', r: 'ṛ', l: 'ḷ', m: 'ṁ', h: 'ḥ' };
   const PANJANG = { a: 'ā', i: 'ī', u: 'ū' };
   const besar = (a, r) => (a !== a.toLowerCase() ? r.toUpperCase() : r);
   const ATURAN = [
     [/([aiu])([aiu])$/i, (m, a, b) => (a.toLowerCase() === b.toLowerCase() ? besar(a, PANJANG[a.toLowerCase()]) : m)],
     [/(^|[\s\p{L}'"(])\.([tdnsrlmh])$/iu, (m, a, b) => a + besar(b, TITIK[b.toLowerCase()])],
+    [/(^|[\s\p{L}'"(])\.([eE])$/u, (m, a, b) => a + (b === 'E' ? 'É' : 'é')],
     [/[èÈ]$/, m => (m === 'È' ? 'É' : 'é')],
     [/[əëƏË]$/, m => (m === m.toLowerCase() ? 'ĕ' : 'Ĕ')],
     [/(s)(h)$/i, (m, a) => (window.AksaraKawi?.ejaan === 'sehari' ? m : besar(a, 'ś'))]
@@ -2435,6 +2441,12 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
       break;
     }
   }, true);
+  // Modal daftar semua pintasan: dibuka dari tautan [data-pintasan], ditutup juga dengan klik di luar kotaknya
+  const dlg = document.getElementById('dlg-pintasan');
+  if (dlg) document.addEventListener('click', e => {
+    if (e.target.closest?.('[data-pintasan]')) { dlg.showModal(); window.lacak?.('pintasan_buka'); }
+    else if (e.target === dlg) dlg.close();
+  });
 }
 </script>
 </body>
