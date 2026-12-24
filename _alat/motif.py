@@ -1,6 +1,6 @@
 # Motif khas tiap aksara untuk pola latar editor gambar dan latar bagian Huruf.
-# Halaman Kawi, Bali, dan Batak dibangun dari halaman Jawa; berkas ini mengganti motif Jawa
-# (Keris, Parang, Kawung, Truntum) dengan motif daerahnya. Salinan yang sama ada di repo Kawi, Bali, dan Batak.
+# Halaman Kawi, Bali, Batak, dan Rejang dibangun dari halaman Jawa; berkas ini mengganti motif Jawa
+# (Keris, Parang, Kawung, Truntum) dengan motif daerahnya. Salinan yang sama ada di repo Kawi, Bali, Batak, dan Rejang.
 import re
 from urllib.parse import quote
 
@@ -119,6 +119,57 @@ MOTIF = {
         x.beginPath(); x.arc(cx, cy, r * .22, 0, Math.PI * 2); x.fill();
       });
       bintang(t * .25, t * .25, t * .17); bintang(t * .75, t * .75, t * .17);
+''',
+    },
+    'rejang': {
+        'tombol': [('rafflesia', 'Rafflesia'), ('paku', 'Relung paku'), ('rebung', 'Pucuk rebung'), ('bambu', 'Bambu')],
+        'op': {'rafflesia': 14, 'paku': 16, 'rebung': 12, 'bambu': 12},
+        'css': "<g fill='none' stroke='{c}' stroke-opacity='.07' stroke-width='1'><circle cx='24' cy='24' r='3'/>"
+               "<circle cx='24' cy='15' r='5'/><circle cx='32.6' cy='21.2' r='5'/><circle cx='29.3' cy='31.3' r='5'/><circle cx='18.7' cy='31.3' r='5'/><circle cx='15.4' cy='21.2' r='5'/></g>",
+        'js': r'''    } else if (jenis === 'rafflesia') {
+      // Rafflesia arnoldii: bunga lima kelopak berbintik, lambang Bengkulu
+      const t = Math.round(130 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.5 * sk);
+      const bunga = (cx, cy, r) => ulang(x, t, t, () => {
+        for (let i = 0; i < 5; i++) {
+          x.save(); x.translate(cx, cy); x.rotate(-Math.PI / 2 + i * 2 * Math.PI / 5);
+          x.beginPath(); x.ellipse(r * .62, 0, r * .42, r * .36, 0, 0, Math.PI * 2); x.stroke();
+          for (const [px, py] of [[.55, -.12], [.72, .1], [.84, -.08], [.6, .17]]) { x.beginPath(); x.arc(px * r, py * r, r * .05, 0, Math.PI * 2); x.fill(); }
+          x.restore();
+        }
+        x.beginPath(); x.arc(cx, cy, r * .26, 0, Math.PI * 2); x.stroke();
+        x.beginPath(); x.arc(cx, cy, r * .14, 0, Math.PI * 2); x.fill();
+      });
+      bunga(t * .27, t * .27, t * .2); bunga(t * .77, t * .77, t * .2);
+    } else if (jenis === 'paku') {
+      // Relung paku: pucuk pakis bergelung, motif batik besurek Bengkulu
+      const t = Math.round(110 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.6 * sk); x.lineCap = 'round';
+      const paku = (cx, cy, r, balik) => ulang(x, t, t, () => {
+        x.save(); x.translate(cx, cy); if (balik) x.scale(-1, 1);
+        const q = f => [(1 - f) ** 2 * -.2 * r + 2 * f * (1 - f) * -1.2 * r, (1 - f) ** 2 * 2 * r + 2 * f * (1 - f) * .6 * r];
+        x.beginPath(); x.moveTo(-r * .2, r * 2); x.quadraticCurveTo(-r * 1.2, r * .6, 0, 0); x.stroke();
+        x.beginPath(); for (let i = 0; i <= 56; i++) { const a = Math.PI + i * .17, rr = r * .7 * (1 - i / 64); x.lineTo(r * .7 + Math.cos(a) * rr, Math.sin(a) * rr); } x.stroke();
+        for (const f of [.22, .42, .62]) { const [px, py] = q(f); x.beginPath(); x.ellipse(px - r * .3, py, r * .28, r * .1, -.5, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.ellipse(px + r * .3, py, r * .28, r * .1, .5, 0, Math.PI * 2); x.stroke(); }
+        x.restore();
+      });
+      paku(t * .3, t * .12, t * .14, false); paku(t * .76, t * .6, t * .14, true);
+    } else if (jenis === 'rebung') {
+      // Pucuk rebung: tunas bambu berbentuk segitiga, motif tenun dan ukiran Melayu
+      const w = Math.round(56 * sk), h = Math.round(100 * sk); c.width = w; c.height = h; x.lineWidth = Math.max(1, 1.4 * sk); x.lineJoin = 'round';
+      x.beginPath(); x.moveTo(w * .08, h * .96); x.lineTo(w * .5, h * .06); x.lineTo(w * .92, h * .96); x.closePath(); x.stroke();
+      for (const f of [.32, .52, .72]) { const y = h * f, d = (f - .06) / .9 * w * .42 * .8; x.beginPath(); x.moveTo(w * .5 - d, y + h * .12); x.lineTo(w * .5, y); x.lineTo(w * .5 + d, y + h * .12); x.stroke(); }
+      x.beginPath(); x.arc(w * .5, h * .9, w * .05, 0, Math.PI * 2); x.fill();
+    } else if (jenis === 'bambu') {
+      // Bambu: batang beruas dan daun runcing, bahan gelumpai tempat menulis aksara Rejang
+      const t = Math.round(90 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.4 * sk); x.lineCap = 'round';
+      for (const [bx, oy] of [[t * .25, t * .3], [t * .75, t * .8]]) {
+        for (const dx of [-t * .06, t * .06]) { x.beginPath(); x.moveTo(bx + dx, 0); x.lineTo(bx + dx, t); x.stroke(); }
+        ulang(x, t, t, () => {
+          x.beginPath(); x.moveTo(bx - t * .08, oy); x.lineTo(bx + t * .08, oy); x.stroke();
+          x.beginPath(); x.moveTo(bx - t * .06, oy + t * .03); x.lineTo(bx + t * .06, oy + t * .03); x.stroke();
+          x.beginPath(); x.ellipse(bx + t * .19, oy - t * .06, t * .13, t * .03, -.45, 0, Math.PI * 2); x.fill();
+          x.beginPath(); x.ellipse(bx - t * .17, oy - t * .1, t * .11, t * .026, .5, 0, Math.PI * 2); x.fill();
+        });
+      }
 ''',
     },
 }
