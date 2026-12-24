@@ -172,6 +172,53 @@ MOTIF = {
       }
 ''',
     },
+    'lontara': {
+        'tombol': [('walasuji', 'Walasuji'), ('sabbe', 'Sarung sabbe'), ('pinisi', 'Pinisi'), ('lontar', 'Daun lontar')],
+        'op': {'walasuji': 14, 'sabbe': 12, 'pinisi': 16, 'lontar': 14},
+        'css': "<g fill='none' stroke='{c}' stroke-opacity='.07' stroke-width='1'><path d='M24 6 L42 24 L24 42 L6 24 Z'/><path d='M24 15 L33 24 L24 33 L15 24 Z'/></g>",
+        'js': r'''    } else if (jenis === 'walasuji') {
+      // Walasuji: anyaman bambu belah ketupat, lambang sulapa eppa (empat sisi) dalam budaya Bugis-Makassar
+      const t = Math.round(80 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.4 * sk); x.lineJoin = 'round';
+      const wajik = (cx, cy, r) => { x.beginPath(); x.moveTo(cx, cy - r); x.lineTo(cx + r, cy); x.lineTo(cx, cy + r); x.lineTo(cx - r, cy); x.closePath(); x.stroke(); };
+      ulang(x, t, t, () => {
+        for (const [cx, cy] of [[t / 2, t / 2], [0, 0]]) {
+          wajik(cx, cy, t * .4); wajik(cx, cy, t * .22);
+          x.beginPath(); x.arc(cx, cy, t * .045, 0, Math.PI * 2); x.fill();
+        }
+      });
+    } else if (jenis === 'sabbe') {
+      // Sarung sabbe: kotak-kotak kecil (balo renni) tenun sutra Bugis
+      const t = Math.round(64 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.2 * sk);
+      for (const f of [.08, .16, .58]) {
+        x.beginPath(); x.moveTo(f * t, 0); x.lineTo(f * t, t); x.stroke();
+        x.beginPath(); x.moveTo(0, f * t); x.lineTo(t, f * t); x.stroke();
+      }
+      x.fillRect(.08 * t, .08 * t, .08 * t, .08 * t);
+      for (const [px, py] of [[.37, .37], [.79, .79], [.37, .79], [.79, .37]]) x.fillRect((px - .02) * t, (py - .02) * t, .04 * t, .04 * t);
+    } else if (jenis === 'pinisi') {
+      // Pinisi: perahu layar Bugis-Makassar dengan dua tiang dan layar bersusun
+      const t = Math.round(120 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.4 * sk); x.lineJoin = 'round'; x.lineCap = 'round';
+      const kapal = (cx, cy, r) => ulang(x, t, t, () => {
+        x.beginPath(); x.moveTo(cx - r, cy - r * .08); x.quadraticCurveTo(cx - r * .7, cy + r * .35, cx, cy + r * .35); x.quadraticCurveTo(cx + r * .75, cy + r * .35, cx + r * 1.15, cy - r * .15); x.closePath(); x.stroke();
+        for (const [mx, h] of [[-.3, 1.05], [.3, 1.25]]) {
+          x.beginPath(); x.moveTo(cx + mx * r, cy); x.lineTo(cx + mx * r, cy - h * r); x.stroke();
+          x.beginPath(); x.moveTo(cx + mx * r, cy - h * r * .92); x.lineTo(cx + mx * r + r * .42, cy - r * .18); x.lineTo(cx + mx * r, cy - r * .18); x.closePath(); x.stroke();
+        }
+        x.beginPath(); x.moveTo(cx + .3 * r, cy - 1.2 * r); x.lineTo(cx + 1.3 * r, cy - .12 * r); x.stroke();
+        x.beginPath(); x.moveTo(cx - r * 1.1, cy + r * .6); x.quadraticCurveTo(cx - r * .8, cy + r * .48, cx - r * .5, cy + r * .6); x.quadraticCurveTo(cx - r * .2, cy + r * .72, cx + r * .1, cy + r * .6); x.stroke();
+      });
+      kapal(t * .3, t * .42, t * .17); kapal(t * .8, t * .9, t * .17);
+    } else if (jenis === 'lontar') {
+      // Daun lontar: daun palem berbentuk kipas, bahan naskah lontara
+      const t = Math.round(100 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.3 * sk); x.lineCap = 'round';
+      const kipas = (cx, cy, r) => ulang(x, t, t, () => {
+        x.beginPath(); x.moveTo(cx, cy + r * .9); x.lineTo(cx, cy); x.stroke();
+        for (let i = 0; i <= 8; i++) { const a = -Math.PI * .9 + i * Math.PI * .1; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); x.stroke(); }
+        x.beginPath(); x.arc(cx, cy, r, -Math.PI * .9, -Math.PI * .1); x.stroke();
+      });
+      kipas(t * .28, t * .4, t * .22); kipas(t * .78, t * .9, t * .22);
+''',
+    },
 }
 
 
