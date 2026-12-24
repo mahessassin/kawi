@@ -467,5 +467,8 @@ rep("'%cꦲꦏ꧀ꦱꦫ ꦗꦮ%c", f"'%c{JUDUL}%c")
 rep("#tik-swara .aks{font-size:18px;line-height:1;margin-left:2px;color:var(--aksen)}\n", '')
 rep('/* Paribasan */', '/* Kepala bagian kutipan */')
 assert not re.search('[\uA980-\uA9DF]', s), 'masih ada aksara Jawa'
+# Motif khas Kawi untuk pola editor dan latar bagian Huruf
+import motif
+s = motif.pasang(s, 'kawi', '#33231b')
 open(TUJUAN, 'w').write(s)
 print('selesai', len(s))

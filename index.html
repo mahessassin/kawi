@@ -164,7 +164,7 @@
  --soft:light-dark(#7a6458,#bba297);--line:light-dark(#ead9cf,#3b2c25);--hover:light-dark(#f5e9e1,#2b201b);
  --aks:light-dark(#33231b,#f6ece6);
  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;
- --kawung:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%2333231b' stroke-opacity='.06' stroke-width='1'%3E%3Cellipse cx='24' cy='10' rx='7' ry='10'/%3E%3Cellipse cx='24' cy='38' rx='7' ry='10'/%3E%3Cellipse cx='10' cy='24' rx='10' ry='7'/%3E%3Cellipse cx='38' cy='24' rx='10' ry='7'/%3E%3Ccircle cx='24' cy='24' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+ --kawung:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%2333231b' stroke-opacity='.07' stroke-width='1'%3E%3Ccircle cx='24' cy='24' r='3'/%3E%3Cpath d='M24 12v7M24 29v7M12 24h7M29 24h7M15.5 15.5l5 5M27.5 27.5l5 5M32.5 15.5l-5 5M20.5 27.5l-5 5'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
@@ -779,10 +779,10 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
           <span class="kecil">Pola</span>
           <div class="pola" id="g-pola" role="group" aria-label="Pola latar">
             <button type="button" data-pola="tidak" aria-pressed="true"><i></i>Tanpa</button>
-            <button type="button" data-pola="keris" aria-pressed="false"><i></i>Keris</button>
-            <button type="button" data-pola="parang" aria-pressed="false"><i></i>Parang</button>
-            <button type="button" data-pola="kawung" aria-pressed="false"><i></i>Kawung</button>
-            <button type="button" data-pola="truntum" aria-pressed="false"><i></i>Truntum</button>
+            <button type="button" data-pola="surya" aria-pressed="false"><i></i>Surya Majapahit</button>
+            <button type="button" data-pola="padma" aria-pressed="false"><i></i>Padma</button>
+            <button type="button" data-pola="sulur" aria-pressed="false"><i></i>Sulur</button>
+            <button type="button" data-pola="tumpal" aria-pressed="false"><i></i>Tumpal</button>
             <button type="button" data-pola="aksara" aria-pressed="false"><i></i>Aksara</button>
           </div>
           <div class="dua-kolom" id="g-pola-atur" hidden>
@@ -1527,7 +1527,9 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
       s.src = P.berkas; s.onload = ok; s.onerror = gagal; document.head.appendChild(s);
     }).then(() => { pratinjauPola(); gambar(); }).catch(() => { P.muat = null; });
   };
-  const SUDUT_POLA = { parang: -45 };
+  const SUDUT_POLA = {};
+  // Gambar di sembilan posisi agar ubin bersambung tanpa jahitan
+  const ulang = (x, w, h, f) => { for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { x.save(); x.translate(dx, dy); f(); x.restore(); } };
   const ubinPola = (jenis, warna, sk) => {
     const kunci = jenis + warna + sk.toFixed(3);
     if (ubinCache.has(kunci)) return ubinCache.get(kunci);
@@ -1541,52 +1543,45 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
       const w = Math.max(8, Math.round(P.lebar * sk)), h = Math.round(w * P.h / P.w);
       c.width = w; c.height = h; x.fillStyle = warna;
       x.scale(w / P.w, h / P.h); x.translate(-P.x0, -P.y0); x.fill(P.path, 'evenodd');
-    } else if (jenis === 'keris') {
-      const w = Math.round(120 * sk), h = Math.round(235 * sk), k = .2 * sk;
-      c.width = w; c.height = h; x.fillStyle = warna;
-      const satu = (cx, cy, balik, sudut) => {
-        for (const dy of [-h, 0, h]) for (const dx of [-w, 0, w]) {
-          x.save(); x.translate(cx + dx, cy + dy); x.rotate(sudut); if (balik) x.scale(-1, 1);
-          x.scale(k, k); x.translate(-262, -420); x.fill(kerisPath); x.restore();
-        }
-      };
-      satu(w * .25, h * .3, false, -.22);
-      satu(w * .75, h * .8, true, .22);
-    } else if (jenis === 'parang') {
-      // Parang: deretan lengkung S yang miring (diputar lewat SUDUT_POLA), diselingi mlinjon
-      const t = Math.round(84 * sk);
-      c.width = t; c.height = t; x.lineCap = 'round';
-      for (const d of [-t, 0, t]) {
-        x.lineWidth = t * .13;
-        x.beginPath(); x.moveTo(d + t * .05, t * .2); x.bezierCurveTo(d + t * .6, t * .12, d + t * .4, t * .88, d + t * .95, t * .8); x.stroke();
-        x.lineWidth = Math.max(1, t * .025);
-        x.beginPath(); x.moveTo(d + t * .05, t * .36); x.bezierCurveTo(d + t * .5, t * .3, d + t * .35, t * .95, d + t * .8, t * .97); x.stroke();
-      }
-      for (const [mx, my] of [[t * .5, 0], [t * .5, t], [0, t * .5], [t, t * .5]]) {
-        const r = t * .07; x.beginPath(); x.moveTo(mx, my - r); x.lineTo(mx + r, my); x.lineTo(mx, my + r); x.lineTo(mx - r, my); x.closePath(); x.fill();
-      }
-    } else if (jenis === 'truntum') {
-      // Truntum: bunga kecil bertebaran, lambang cinta yang tumbuh kembali
-      const t = Math.round(96 * sk);
-      c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.4 * sk);
-      const bunga = (cx, cy, r) => {
-        for (const dx of [-t, 0, t]) for (const dy of [-t, 0, t]) {
-          for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; x.beginPath(); x.arc(cx + dx + Math.cos(a) * r, cy + dy + Math.sin(a) * r, r * .42, 0, Math.PI * 2); x.stroke(); }
-          x.beginPath(); x.arc(cx + dx, cy + dy, r * .3, 0, Math.PI * 2); x.fill();
-        }
-      };
-      bunga(t * .25, t * .25, t * .1); bunga(t * .75, t * .75, t * .1);
-      for (const [px, py] of [[t * .75, t * .22], [t * .25, t * .78]]) { x.beginPath(); x.arc(px, py, t * .025, 0, Math.PI * 2); x.fill(); }
-    } else if (jenis === 'kawung') {
-      const t = Math.round(128 * sk), u = t / 48;
-      c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.6 * sk);
-      const elips = (cx, cy, rx, ry) => { x.beginPath(); x.ellipse(cx * u, cy * u, rx * u, ry * u, 0, 0, Math.PI * 2); x.stroke(); };
-      for (const [dx, dy] of [[0, 0], [48, 0], [0, 48], [48, 48]]) {
-        elips(24 + dx - 24, 10 + dy - 24, 7, 10); elips(24 + dx - 24, 38 + dy - 24, 7, 10);
-        elips(10 + dx - 24, 24 + dy - 24, 10, 7); elips(38 + dx - 24, 24 + dy - 24, 10, 7);
-      }
-      elips(24, 10, 7, 10); elips(24, 38, 7, 10); elips(10, 24, 10, 7); elips(38, 24, 10, 7);
-      x.beginPath(); x.arc(24 * u, 24 * u, 2.2 * u, 0, Math.PI * 2); x.fill();
+    } else if (jenis === 'surya') {
+      // Surya Majapahit: matahari bersudut delapan dengan sinar panjang dan pendek berselang
+      const t = Math.round(120 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.5 * sk); x.lineJoin = 'round';
+      const surya = (cx, cy, r) => ulang(x, t, t, () => {
+        x.beginPath();
+        for (let i = 0; i < 32; i++) { const a = i * Math.PI / 16, rr = i % 2 ? r * .42 : i % 4 === 0 ? r : r * .7; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+        x.closePath(); x.stroke();
+        x.beginPath(); x.arc(cx, cy, r * .26, 0, Math.PI * 2); x.fill();
+      });
+      surya(t * .25, t * .25, t * .2); surya(t * .75, t * .75, t * .2);
+    } else if (jenis === 'padma') {
+      // Padma: bunga teratai seperti pada relief candi
+      const t = Math.round(100 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.5 * sk); x.lineJoin = 'round';
+      const kelopak = (w, h, miring) => { x.save(); x.rotate(miring); x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(w, -h * .35, w * .5, -h * .8, 0, -h); x.bezierCurveTo(-w * .5, -h * .8, -w, -h * .35, 0, 0); x.stroke(); x.restore(); };
+      const padma = (cx, cy, s) => ulang(x, t, t, () => {
+        x.save(); x.translate(cx, cy);
+        kelopak(s * .3, s * .62, 0);
+        kelopak(s * .28, s * .5, -.75); kelopak(s * .28, s * .5, .75);
+        kelopak(s * .24, s * .38, -1.35); kelopak(s * .24, s * .38, 1.35);
+        x.beginPath(); x.ellipse(0, s * .05, s * .28, s * .06, 0, 0, Math.PI * 2); x.fill();
+        x.restore();
+      });
+      padma(t * .25, t * .42, t * .4); padma(t * .75, t * .92, t * .4);
+    } else if (jenis === 'sulur') {
+      // Sulur: batang melengkung bergelung, hiasan pinggir candi
+      const t = Math.round(120 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.6 * sk); x.lineCap = 'round';
+      const gelung = (ox, oy, a0, r, arah) => { x.beginPath(); for (let i = 0; i <= 48; i++) { const a = a0 + arah * i * .2, rr = r * (1 - i / 56); x.lineTo(ox + Math.cos(a) * rr, oy + Math.sin(a) * rr); } x.stroke(); };
+      for (const y0 of [t * .25, t * .75]) ulang(x, t, t, () => {
+        x.beginPath(); x.moveTo(0, y0);
+        x.bezierCurveTo(t * .2, y0 - t * .16, t * .3, y0 - t * .16, t * .5, y0);
+        x.bezierCurveTo(t * .7, y0 + t * .16, t * .8, y0 + t * .16, t, y0); x.stroke();
+        gelung(t * .25, y0 - t * .2, Math.PI / 2, t * .08, 1); gelung(t * .75, y0 + t * .2, -Math.PI / 2, t * .08, 1);
+      });
+    } else if (jenis === 'tumpal') {
+      // Tumpal: deretan segitiga, hiasan tua Nusantara
+      const w = Math.round(60 * sk), h = Math.round(90 * sk); c.width = w; c.height = h; x.lineWidth = Math.max(1, 1.5 * sk); x.lineJoin = 'round';
+      x.beginPath(); x.moveTo(w * .06, h * .95); x.lineTo(w * .5, h * .1); x.lineTo(w * .94, h * .95); x.closePath(); x.stroke();
+      x.beginPath(); x.moveTo(w * .3, h * .95); x.lineTo(w * .5, h * .52); x.lineTo(w * .7, h * .95); x.closePath(); x.fill();
+      x.beginPath(); x.moveTo(w * .5, h * .1); x.lineTo(w * .5, h * .44); x.stroke();
     } else if (jenis === 'aksara') {
       const n = 4, sel_ = Math.round(78 * sk), t = sel_ * n;
       c.width = t; c.height = t;
@@ -2004,7 +1999,7 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
   // Kepekatan bawaan tiap pola: pola garis yang rapat (Mega Mendung, Rereng) lebih tipis,
   // siluet yang renggang (Kujang) lebih pekat, supaya semuanya tampak sama samarnya.
   // Kalau pengguna menggeser slider, nilainya diingat untuk pola itu saja.
-  const OP_POLA = { keris: 20, parang: 14, kawung: 11, truntum: 14, aksara: 14 }, opDipilih = {};
+  const OP_POLA = { surya: 14, padma: 14, sulur: 14, tumpal: 12, aksara: 14 }, opDipilih = {};
   const isiPola = () => {
     tekan($('g-pola'), 'pola', st.pola);
     if (st.pola !== 'tidak') {
