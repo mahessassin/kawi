@@ -303,11 +303,11 @@ KUTIPAN_JS = '''<script>
   const { alihAksara } = window.AksaraKawi;
   const $ = id => document.getElementById(id);
   const KUTIPAN = %s;
-  const isi = t => { const l = $('latin'); if ($('arah-balik').getAttribute('aria-pressed') === 'true') $('arah-maju').click(); l.value = t; l.dispatchEvent(new Event('input', { bubbles: true })); };
+  const isi = t => { window.pilihEjaan?.('ilmiah'); const l = $('latin'); if ($('arah-balik').getAttribute('aria-pressed') === 'true') $('arah-maju').click(); l.value = t; l.dispatchEvent(new Event('input', { bubbles: true })); };
   // Ikuti pilihan spasi di alat alih aksara
   const segarkan = () => {
     const spasi = $('m-spasi').getAttribute('aria-pressed') === 'true';
-    document.querySelectorAll('.kutip').forEach(f => { f.querySelector('.aks').innerHTML = alihAksara(KUTIPAN[f.dataset.i], { pasangan: true, spasi }).replace(/\\n/g, '<br>'); });
+    document.querySelectorAll('.kutip').forEach(f => { f.querySelector('.aks').innerHTML = alihAksara(KUTIPAN[f.dataset.i], { pasangan: true, spasi, ejaan: 'ilmiah' }).replace(/\\n/g, '<br>'); });
   };
   ['m-spasi', 'm-rapat'].forEach(id => $(id).addEventListener('click', segarkan));
   segarkan();
@@ -315,7 +315,7 @@ KUTIPAN_JS = '''<script>
     const b = e.target.closest('button[data-aksi]'); if (!b) return;
     const t = KUTIPAN[b.closest('.kutip').dataset.i];
     if (b.dataset.aksi === 'tulis') { isi(t); $('alat').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    else { window.editorAksara?.muat(t, { pasangan: true, spasi: $('m-spasi').getAttribute('aria-pressed') === 'true' }); $('gambar').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else { window.pilihEjaan?.('ilmiah'); window.editorAksara?.muat(t, { pasangan: true, spasi: $('m-spasi').getAttribute('aria-pressed') === 'true' }); $('gambar').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
   // Tombol "Kutipan acak" di alat alih aksara (hanya yang pendek)
   const pendek = KUTIPAN.filter(t => !t.includes('\\n'));
@@ -468,6 +468,41 @@ rep("#tik-swara .aks{font-size:18px;line-height:1;margin-left:2px;color:var(--ak
 rep('/* Paribasan */', '/* Kepala bagian kutipan */')
 assert not re.search('[\uA980-\uA9DF]', s), 'masih ada aksara Jawa'
 # Motif khas Kawi untuk pola editor dan latar bagian Huruf
+# ---------------- Pilihan ejaan dan koreksi ketikan ----------------
+import ketik
+rep('<span class="lbl-alat"><button type="button" id="hapus-hp"',
+    '<span class="lbl-alat"><span class="seg seg-ejaan" id="ejaan" role="group" aria-label="Ejaan Latin">'
+    '<button type="button" data-ejaan="ilmiah" aria-pressed="true" title="Ejaan ilmiah Jawa Kuno: e = taling, ĕ = pĕpĕt">Ilmiah</button>'
+    '<button type="button" data-ejaan="sehari" aria-pressed="false" title="Seperti ejaan Indonesia dan Jawa modern: e = pĕpĕt, é = taling">Sehari-hari</button></span>'
+    '<button type="button" id="hapus-hp"')
+rep('.e-cepat{display:none}', '.e-cepat{display:none}\n'
+    '.lbl-baris{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}\n'
+    '.lbl-alat{display:flex;gap:8px;align-items:center}\n'
+    '.seg-ejaan button{min-height:30px;padding:0 11px;font-size:12.5px}\n'
+    '.cat-sehari{display:none}:root[data-ejaan=sehari] .cat-ilmiah{display:none}:root[data-ejaan=sehari] .cat-sehari{display:inline}')
+rep('<p class="cat hanya-maju">Ejaan ilmiah Jawa Kuno: <b>e</b> = taling, <b>ĕ</b> = pĕpĕt, <b>o</b> = taling tarung. '
+    'Ketikan mudah: <b>aa ii uu</b> → ā ī ū, <b>ng</b> → ṅ, <b>ny</b> → ñ, <b>sh</b> → ś, <b>.t .d .n .s .r .m .h</b> → ṭ ḍ ṇ ṣ ṛ ṁ ḥ (<b>n\'y</b> untuk n + y), atau pakai tombol huruf di atas. ',
+    '<p class="cat hanya-maju"><span class="cat-ilmiah">Ejaan ilmiah Jawa Kuno: <b>e</b> = taling, <b>ĕ</b> = pĕpĕt, <b>o</b> = taling tarung.</span>'
+    '<span class="cat-sehari">Ejaan sehari-hari: <b>e</b> = pĕpĕt, <b>é</b> = taling (ketik è juga bisa), <b>o</b> = taling tarung, <b>sy</b> = ś.</span> '
+    'Ketikan mudah langsung berubah saat diketik: <b>aa ii uu</b> → ā ī ū, <b>.t .d .n .s .r .m .h</b> → ṭ ḍ ṇ ṣ ṛ ṁ ḥ; <b>ng</b> → ṅ, <b>ny</b> → ñ (<b>n\'y</b> untuk n + y), <b>sh</b> → ś, atau pakai tombol huruf di atas. ')
+rep('<p class="cat hanya-balik">Tempel tulisan aksara Kawi di sini. Hasilnya memakai ejaan ilmiah Jawa Kuno (ā, ṅ, ś, dan seterusnya).</p>',
+    '<p class="cat hanya-balik">Tempel tulisan aksara Kawi di sini. Hasilnya mengikuti ejaan yang dipilih: ilmiah (ĕ untuk pĕpĕt) atau sehari-hari (e untuk pĕpĕt, é untuk taling).</p>')
+rep("  $('m-spasi').addEventListener('click', () => setSpasi(true));",
+    """  $('m-spasi').addEventListener('click', () => setSpasi(true));
+  // Pilihan ejaan Latin: ilmiah (e = taling) atau sehari-hari (e = pĕpĕt); kutipan kakawin selalu dibaca ilmiah
+  const tombolEjaan = [...document.querySelectorAll('#ejaan button')];
+  const setEjaan = e => {
+    window.AksaraKawi.aturEjaan(e); simpan('ejaan', window.AksaraKawi.ejaan);
+    document.documentElement.dataset.ejaan = window.AksaraKawi.ejaan;
+    tombolEjaan.forEach(b => b.setAttribute('aria-pressed', b.dataset.ejaan === window.AksaraKawi.ejaan));
+    tulis(); window.editorAksara?.segarkan?.();
+  };
+  tombolEjaan.forEach(b => b.addEventListener('click', () => { setEjaan(b.dataset.ejaan); window.lacak?.('ejaan', { ejaan: b.dataset.ejaan }); }));
+  window.pilihEjaan = e => { if (e !== window.AksaraKawi.ejaan) setEjaan(e); };
+  setEjaan(ambil('ejaan') === 'sehari' ? 'sehari' : 'ilmiah');""")
+rep("  window.editorAksara = {\n    muat(src, opsi = {}) {", "  window.editorAksara = {\n    segarkan() { gambar(); },\n    muat(src, opsi = {}) {")
+s = s.replace('</body>', ketik.skrip('#latin, #g-src') + '\n</body>', 1) if s.count('</body>') == 1 else s
+assert s.count('</body>') == 1, s.count('</body>')
 import motif
 s = motif.pasang(s, 'kawi', '#33231b')
 open(TUJUAN, 'w').write(s)

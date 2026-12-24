@@ -102,6 +102,7 @@ main.ruang{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);
 .tulis{overflow:auto;border-right:1px solid var(--line);background:var(--bg);padding:0 14px 120px;overscroll-behavior:contain}
 .alat-tulis{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;background:linear-gradient(var(--bg) 82%,transparent)}
 .alat-tulis .catat{font-size:12px;color:var(--soft);line-height:1.35;flex:1 1 100%;margin:0}
+/* KAWI-EJAAN */ .catat .cat-sehari{display:none}:root[data-ejaan=sehari] .catat .cat-ilmiah{display:none}:root[data-ejaan=sehari] .catat .cat-sehari{display:inline} /* /KAWI-EJAAN */
 .seg-mati button{min-height:34px;padding:0 13px}
 .format{display:inline-flex;gap:4px}
 .format .tbl{min-width:38px;min-height:38px;padding:0 10px;font-size:15px}
@@ -346,8 +347,9 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
         <button type="button" class="tbl" data-format="tautan" title="Tautan (Ctrl/⌘ + K)" aria-label="Sisipkan tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
       </div>
       <div class="seg seg-mati" role="group" aria-label="Spasi antarkata"><button type="button" data-atur="spasi" data-nilai="0" title="Tulisan baku seperti di prasasti: kata disambung tanpa spasi">Tanpa spasi</button><button type="button" data-atur="spasi" data-nilai="1" title="Kata dipisah spasi agar mudah dibaca">Berspasi</button></div>
+      <!-- KAWI-EJAAN --><div class="seg seg-mati" role="group" aria-label="Ejaan Latin"><button type="button" data-atur="ejaan" data-nilai="ilmiah" title="Ejaan ilmiah Jawa Kuno: e = taling, ĕ = pĕpĕt">Ejaan ilmiah</button><button type="button" data-atur="ejaan" data-nilai="sehari" title="Seperti ejaan Indonesia dan Jawa modern: e = pĕpĕt, é = taling">Sehari-hari</button></div><!-- /KAWI-EJAAN -->
       <div class="papan" id="papan" role="group" aria-label="Sisipkan huruf berdiakritik"><button type="button" data-h="ā" title="a panjang" aria-label="Sisipkan ā, a panjang">ā</button><button type="button" data-h="ī" title="i panjang" aria-label="Sisipkan ī, i panjang">ī</button><button type="button" data-h="ū" title="u panjang" aria-label="Sisipkan ū, u panjang">ū</button><button type="button" data-h="é" title="taling (sama dengan e)" aria-label="Sisipkan é, taling (sama dengan e)">é</button><button type="button" data-h="ĕ" title="pĕpĕt" aria-label="Sisipkan ĕ, pĕpĕt">ĕ</button><button type="button" data-h="ṛ" title="r vokal" aria-label="Sisipkan ṛ, r vokal">ṛ</button><button type="button" data-h="ṝ" title="r vokal panjang" aria-label="Sisipkan ṝ, r vokal panjang">ṝ</button><button type="button" data-h="ḷ" title="l vokal" aria-label="Sisipkan ḷ, l vokal">ḷ</button><button type="button" data-h="ṅ" title="nga" aria-label="Sisipkan ṅ, nga">ṅ</button><button type="button" data-h="ñ" title="nya" aria-label="Sisipkan ñ, nya">ñ</button><button type="button" data-h="ṭ" title="ṭa retrofleks" aria-label="Sisipkan ṭ, ṭa retrofleks">ṭ</button><button type="button" data-h="ḍ" title="ḍa retrofleks" aria-label="Sisipkan ḍ, ḍa retrofleks">ḍ</button><button type="button" data-h="ṇ" title="ṇa retrofleks" aria-label="Sisipkan ṇ, ṇa retrofleks">ṇ</button><button type="button" data-h="ś" title="śa (sa palatal)" aria-label="Sisipkan ś, śa (sa palatal)">ś</button><button type="button" data-h="ṣ" title="ṣa (sa retrofleks)" aria-label="Sisipkan ṣ, ṣa (sa retrofleks)">ṣ</button><button type="button" data-h="ṁ" title="cĕcak (anusvara)" aria-label="Sisipkan ṁ, cĕcak (anusvara)">ṁ</button><button type="button" data-h="ḥ" title="wignyan (visarga)" aria-label="Sisipkan ḥ, wignyan (visarga)">ḥ</button></div>
-      <p class="catat">Ketik dalam huruf Latin dengan ejaan ilmiah, atau ketikan mudah: <b>aa</b> → ā, <b>ng</b> → ṅ, <b>ny</b> → ñ, <b>sh</b> → ś, <b>.t</b> → ṭ. Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗.</p>
+      <p class="catat"><span class="cat-ilmiah">Ejaan ilmiah: <b>e</b> = taling, <b>ĕ</b> = pĕpĕt.</span><span class="cat-sehari">Ejaan sehari-hari: <b>e</b> = pĕpĕt, <b>é</b> = taling (ketik è juga bisa).</span> Ketikan mudah langsung berubah: <b>aa</b> → ā, <b>.t</b> → ṭ; <b>ng</b> → ṅ, <b>ny</b> → ñ. Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗.</p>
     </div>
     <div id="daftar"></div>
     <div class="tambah">
@@ -393,8 +395,8 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
     <h3>Menulis</h3>
     <p>Ketik dalam huruf Latin di kolom <b>Tulis</b>. Hasilnya langsung tampil dalam aksara Kawi di kertas. Klik bagian mana pun di kertas untuk menyuntingnya.</p>
     <ul>
-      <li>Pakai ejaan ilmiah Jawa Kuno: <b>e</b> (atau é, ê) dibaca taling, <b>ĕ</b> dibaca pĕpĕt, <b>o</b> ditulis dengan taling tarung. Huruf berdiakritik bisa diketik dengan papan huruf di atas kolom Tulis.</li>
-      <li>Ketikan mudah: <b>aa ii uu</b> → ā ī ū, <b>ng</b> → ṅ, <b>ny</b> → ñ (tulis <b>n'y</b> untuk n dan y terpisah, seperti <i>śūn'yatā</i>), <b>sh</b> → ś, <b>.t .d .n .s .r .m .h</b> → ṭ ḍ ṇ ṣ ṛ ṁ ḥ.</li>
+      <li>Pilih ejaan di atas kolom Tulis. <b>Ejaan ilmiah</b> Jawa Kuno: <b>e</b> (atau é, ê) dibaca taling, <b>ĕ</b> dibaca pĕpĕt. <b>Sehari-hari</b>, seperti ejaan Indonesia dan Jawa modern: <b>e</b> dibaca pĕpĕt, <b>é</b> (atau è) dibaca taling. Pada keduanya <b>o</b> ditulis dengan taling tarung. Ejaan disimpan per dokumen; dokumen lama tetap memakai ejaan ilmiah.</li>
+      <li>Ketikan mudah, langsung berubah saat diketik: <b>aa ii uu</b> → ā ī ū, <b>ng</b> → ṅ, <b>ny</b> → ñ (tulis <b>n'y</b> untuk n dan y terpisah, seperti <i>śūn'yatā</i>), <b>sh</b> → ś, <b>.t .d .n .s .r .m .h</b> → ṭ ḍ ṇ ṣ ṛ ṁ ḥ.</li>
       <li>Pasangan, layar (r sebelum konsonan), cĕcak, dan wignyan ditulis otomatis: <i>dharma</i> → <span class="aks" data-aks="dharma"></span>.</li>
       <li>Koma menjadi danda <span class="aks" data-aks=","></span> dan titik menjadi danda ganda <span class="aks" data-aks="."></span>. Angka otomatis ditulis dengan angka Kawi: 1948 → <span class="aks" data-aks="1948"></span>.</li>
       <li>Bawaannya ditulis <b>tanpa spasi</b> seperti di prasasti dan lontar, jadi konsonan akhir kata menyambung ke kata berikutnya. Pilih <b>Berspasi</b> di atas kolom Tulis bila ingin kata-kata dipisah agar mudah dibaca.</li>
@@ -439,6 +441,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
   const pasDari = b => b.sel[0].map((_, i) => !!(b.pas && b.pas[i]));
   const adaIsi = b => b.jenis === 'gambar' ? !!b.gambar : b.jenis === 'tabel' ? b.sel.some(r => r.some(x => x.trim())) : !!b.teks.trim();
   const SETELAN = { spasi: false, ukuran: 18, rata: 'kiri', latin: false };
+  /* KAWI-EJAAN */ SETELAN.ejaan = (() => { try { return localStorage.getItem('aksk-ejaan') === 'sehari' ? 'sehari' : 'ilmiah'; } catch (e) { return 'ilmiah'; } })(); /* /KAWI-EJAAN */
   const lacak = (n, d) => window.lacak?.(n, d);
   const IK = {
     naik: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>',
@@ -807,6 +810,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
     const s = dok.setelan;
     document.querySelectorAll('[data-atur]').forEach(b => { const k = b.dataset.atur, v = b.dataset.nilai;
       b.setAttribute('aria-pressed', k === 'spasi' ? String(!!s.spasi) === String(v === '1') : String(s[k]) === v); });
+    /* KAWI-EJAAN */ window.AksaraKawi.aturEjaan(s.ejaan || 'ilmiah'); document.documentElement.dataset.ejaan = window.AksaraKawi.ejaan; /* /KAWI-EJAAN */
     $('atur-latin').checked = !!s.latin;
   };
   document.querySelectorAll('[data-atur]').forEach(b => b.addEventListener('click', () => {
@@ -815,6 +819,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
     sinkronAtur(); gambarKertas(); daftar.querySelectorAll('textarea').forEach(cuplik); simpan();
   }));
   $('atur-latin').addEventListener('change', e => { dok.setelan.latin = e.target.checked; gambarKertas(); simpan(); });
+  /* KAWI-EJAAN */ document.querySelectorAll('[data-atur=ejaan]').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('aksk-ejaan', b.dataset.nilai); } catch (e) {} lacak('dokumen_ejaan', { ejaan: b.dataset.nilai }); })); /* /KAWI-EJAAN */
 
   // ---------- Menu turun ----------
   const menu = [...document.querySelectorAll('details.turun')];
@@ -834,6 +839,7 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
   // ---------- Dokumen: baru, daftar, berkas, salin ----------
   const muat = d => {
     dok = d; dok.setelan = { ...SETELAN, ...(d.setelan || {}) }; fokusId = null; ingat(d.id);
+    /* KAWI-EJAAN */ if (!d.setelan || !d.setelan.ejaan) dok.setelan.ejaan = 'ilmiah'; /* /KAWI-EJAAN */
     $('judul-dok').value = d.judul || '';
     sinkronAtur(); gambarDaftar(); gambarKertas();
   };
@@ -948,6 +954,37 @@ dialog::backdrop{background:rgba(30,18,12,.45)}
   })();
 })();
 </script>
+<!-- KAWI-EJAAN -->
+<script>
+{
+  // Ketikan mudah langsung diganti huruf berdiakritik di kotak tulisan, kursor tetap di tempatnya:
+  // aa ii uu → ā ī ū, .t .d .n .s .r .l .m .h → ṭ ḍ ṇ ṣ ṛ ḷ ṁ ḥ, è → é, ə ë → ĕ, dan (ejaan ilmiah) sh → ś
+  const TITIK = { t: 'ṭ', d: 'ḍ', n: 'ṇ', s: 'ṣ', r: 'ṛ', l: 'ḷ', m: 'ṁ', h: 'ḥ' };
+  const PANJANG = { a: 'ā', i: 'ī', u: 'ū' };
+  const besar = (a, r) => (a !== a.toLowerCase() ? r.toUpperCase() : r);
+  const ATURAN = [
+    [/([aiu])([aiu])$/i, (m, a, b) => (a.toLowerCase() === b.toLowerCase() ? besar(a, PANJANG[a.toLowerCase()]) : m)],
+    [/(^|[\s\p{L}'"(])\.([tdnsrlmh])$/iu, (m, a, b) => a + besar(b, TITIK[b.toLowerCase()])],
+    [/[èÈ]$/, m => (m === 'È' ? 'É' : 'é')],
+    [/[əëƏË]$/, m => (m === m.toLowerCase() ? 'ĕ' : 'Ĕ')],
+    [/(s)(h)$/i, (m, a) => (window.AksaraKawi?.ejaan === 'sehari' ? m : besar(a, 'ś'))]
+  ];
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (!el.matches || !el.matches('.blok textarea, .blok input[type=text]') || e.isComposing) return;
+    if (!/^insert(Text|CompositionText)?$/.test(e.inputType || 'insertText') || el.selectionStart !== el.selectionEnd) return;
+    const pos = el.selectionStart, awal = el.value.slice(0, pos);
+    for (const [re, f] of ATURAN) {
+      const baru = awal.replace(re, f);
+      if (baru === awal) continue;
+      el.value = baru + el.value.slice(pos);
+      el.setSelectionRange(baru.length, baru.length);
+      break;
+    }
+  }, true);
+}
+</script>
+<!-- /KAWI-EJAAN -->
 <a class="traktir" href="https://saweria.co/terusin" target="_blank" rel="noopener" aria-label="Traktir kopi untuk pembuatnya di Saweria (tab baru)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span>Traktir kopi</span></a>
 <script>
 (() => {

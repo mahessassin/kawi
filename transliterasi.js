@@ -7,6 +7,8 @@
 // Ejaan Latin mengikuti alih aksara ilmiah Jawa Kuno (ā ī ū ṛ ṅ ñ ṭ ḍ ṇ ś ṣ ĕ), dengan ketikan mudah:
 //   aa ii uu → ā ī ū · ng → ṅ · ny → ñ · sh → ś · .t .d .n .s .r .l .m .h → ṭ ḍ ṇ ṣ ṛ ḷ ṁ ḥ · ə, ë → ĕ (pĕpĕt)
 // e (juga é, ê) = taling, ĕ = pĕpĕt, o (juga ô) = taling tarung.
+// Ejaan sehari-hari (aturEjaan('sehari') atau opsi { ejaan: 'sehari' }): e = pĕpĕt dan é/è/ê = taling,
+// seperti ejaan bahasa Indonesia dan Jawa modern; sy = ś. Bawaannya ejaan ilmiah.
 // Gugus konsonan memakai pasangan (conjoiner U+11F42) atau pangkon yang tampak (killer U+11F41).
 // Vokal di awal kata atau sesudah vokal lain ditulis dengan aksara swara.
 (function (root) {
@@ -46,8 +48,15 @@
 
   const TOKEN = /jñ|kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|ai|[aāiīuūṛṝḷḹeoĕ]|[kgṅcjñṭḍṇtdnpbmyrlwśṣsh]|[0-9]+|[\s\S]/g;
 
-  function siapkan(teks) {
-    return teks.normalize('NFC').toLowerCase()
+  const EJAAN = { ilmiah: 'Ilmiah', sehari: 'Sehari-hari' };
+  let ejaanAktif = 'ilmiah';
+  const aturEjaan = e => { if (EJAAN[e]) ejaanAktif = e; return ejaanAktif; };
+  const pilihEjaan = e => (EJAAN[e] ? e : ejaanAktif);
+
+  function siapkan(teks, ejaan) {
+    let t = teks.normalize('NFC').toLowerCase();
+    if (pilihEjaan(ejaan) === 'sehari') t = t.replace(/e/g, 'ĕ').replace(/sy/g, 'ś');
+    return t
       .replace(/[əë]/g, 'ĕ').replace(/[éèêē]/g, 'e').replace(/[ôō]/g, 'o')
       .replace(/(?<=^|[\s\p{L}'])\.([tdnsrlmh])/gu, (m, b) => ({ t: 'ṭ', d: 'ḍ', n: 'ṇ', s: 'ṣ', r: 'ṛ', l: 'ḷ', m: 'ṁ', h: 'ḥ' })[b])
       .replace(/[mṁṃ]\u0310/g, '\u0310')     // m̐ = candrabindu (ardhacandra), diwakili U+0310 sampai dianalisis
@@ -71,8 +80,8 @@
   // pasangan: true = gugus konsonan memakai pasangan, false = pangkon
   // spasi: false = tulisan tradisional tanpa spasi (scriptio continua); konsonan akhir kata menyatu
   // dengan kata berikutnya: tan ana → 𑼡𑼥𑼥, pasangan dan layar ikut menyambung antarkata
-  function analisis(teks, { pasangan = true, spasi = true } = {}) {
-    let t = siapkan(teks).match(TOKEN) || [];
+  function analisis(teks, { pasangan = true, spasi = true, ejaan } = {}) {
+    let t = siapkan(teks, ejaan).match(TOKEN) || [];
     if (!spasi) t = t.filter(x => !(x === ' ' || x === '\t' || x === '\u00A0' || x === '-'));
     const sambung = pasangan ? CONJOINER : KILLER;
     const seg = [];
@@ -156,7 +165,12 @@
   const V = { 0x11F34: 'ā', 0x11F35: 'ā', 0x11F36: 'i', 0x11F37: 'ī', 0x11F38: 'u', 0x11F39: 'ū', 0x11F3A: 'ṛ', 0x11F3E: 'e', 0x11F3F: 'ai', 0x11F40: 'ĕ' };
   for (const c in V) BALIK_V[K(+c)] = V[c];
 
-  function balik(teks) {
+  function balik(teks, { ejaan } = {}) {
+    const hasil = balikIlmiah(teks);
+    // Ejaan sehari-hari: pĕpĕt ditulis e, taling ditulis é
+    return pilihEjaan(ejaan) === 'sehari' ? hasil.replace(/ĕ/g, '\u0000').replace(/e/g, 'é').replace(/E/g, 'É').replace(/\u0000/g, 'e') : hasil;
+  }
+  function balikIlmiah(teks) {
     const cs = [...teks.normalize('NFC')];
     let out = '', i = 0;
     while (i < cs.length) {
@@ -197,6 +211,7 @@
     hakCipta: '© 2026 Mahesa Muhammad Elba'
   });
 
-  root.AksaraKawi = { alihAksara, analisis, balik, siapkan, latinRapi, WYANJANA, SWARA, VOKAL, ANUSVARA, VISARGA, REPHA, KILLER, CONJOINER, ANGKA, TENTANG };
+  root.AksaraKawi = { alihAksara, analisis, balik, siapkan, latinRapi, aturEjaan, EJAAN,
+    get ejaan() { return ejaanAktif; }, WYANJANA, SWARA, VOKAL, ANUSVARA, VISARGA, REPHA, KILLER, CONJOINER, ANGKA, TENTANG };
   if (typeof module !== 'undefined') module.exports = root.AksaraKawi;
 })(typeof window !== 'undefined' ? window : globalThis);
