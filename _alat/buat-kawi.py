@@ -154,11 +154,11 @@ rep("sapu = (1 - (1 - p) ** 3) * 460;", "sapu = -80 + (1 - (1 - p) ** 3) * 600;"
 rep("    l.value = 'Aksara Jawa';", "    l.value = 'Aksara Kawi';")
 
 # Nav dan judul
+rep('<li class="basa"><a href="../sunda/" title="Alih aksara Sunda">Aksara Sunda</a></li>',
+    '<li class="basa"><a href="../jawa/" title="Alih aksara Jawa">Aksara Jawa</a></li>')
 rep('<a class="merek" href="#alat"><span class="aks" aria-hidden="true">ꦗ</span>Alih aksara Jawa</a>',
     f'<a class="merek" href="#alat"><span class="aks" aria-hidden="true">{KA}</span>Alih aksara Kawi</a>')
 rep('<li class="teks"><a href="#paribasan">Paribasan</a></li>', '<li class="teks"><a href="#kutipan">Kutipan</a></li>')
-rep('<li class="basa"><a href="../sunda/" title="Alih aksara Sunda">Aksara Sunda</a></li>',
-    '<li class="basa"><a href="../jawa/" title="Alih aksara Jawa">Aksara Jawa</a></li>')
 rep('<p class="salam"><span class="aks" lang="jv-Java">ꦱꦸꦒꦼꦁ ꦫꦮꦸꦃ</span> Sugeng rawuh</p>',
     f'<p class="salam"><span class="aks" lang="kaw-Kawi">{SALAM}</span> Swasti, salam sejahtera</p>')
 rep('<h1>Alih aksara <i>Jawa</i></h1>', '<h1>Alih aksara <i>Kawi</i></h1>')
@@ -351,7 +351,7 @@ CONTOH_KARMA = kawi('karma')[0]
 FAQ = [
     ('Apa itu aksara Kawi?',
      'Aksara Kawi, disebut juga aksara Jawa Kuno, dipakai di Nusantara kira-kira dari abad ke-8 sampai ke-16 untuk menulis bahasa Jawa Kuno (bahasa Kawi), Sanskerta, dan Melayu Kuno, di prasasti batu, lempeng tembaga, dan lontar. Aksara ini berkembang dari aksara Pallawa dan menjadi leluhur aksara Jawa, Bali, dan Sunda. Hurufnya terdiri atas aksara swara (vokal), wyañjana (konsonan), pasangan, sandhangan, angka, dan pada (tanda baca). Aksara Kawi masuk Unicode pada versi 15.0 tahun 2022.',
-     f'Aksara Kawi, disebut juga aksara Jawa Kuno, dipakai di Nusantara kira-kira dari abad ke-8 sampai ke-16 untuk menulis bahasa Jawa Kuno (bahasa Kawi), Sanskerta, dan Melayu Kuno, di prasasti batu, lempeng tembaga, dan lontar. Aksara ini berkembang dari aksara Pallawa dan menjadi leluhur aksara <a href="../jawa/">Jawa</a>, Bali, dan <a href="../sunda/">Sunda</a>. Hurufnya terdiri atas <a href="#huruf">aksara swara</a> (vokal), wyañjana (konsonan), pasangan, sandhangan, angka, dan pada (tanda baca). Aksara Kawi masuk Unicode pada versi 15.0 tahun 2022.'),
+     f'Aksara Kawi, disebut juga aksara Jawa Kuno, dipakai di Nusantara kira-kira dari abad ke-8 sampai ke-16 untuk menulis bahasa Jawa Kuno (bahasa Kawi), Sanskerta, dan Melayu Kuno, di prasasti batu, lempeng tembaga, dan lontar. Aksara ini berkembang dari aksara Pallawa dan menjadi leluhur aksara <a href="../jawa/">Jawa</a>, <a href="../bali/">Bali</a>, dan <a href="../sunda/">Sunda</a>. Hurufnya terdiri atas <a href="#huruf">aksara swara</a> (vokal), wyañjana (konsonan), pasangan, sandhangan, angka, dan pada (tanda baca). Aksara Kawi masuk Unicode pada versi 15.0 tahun 2022.'),
     ('Bagaimana cara mengubah tulisan Latin ke aksara Kawi?',
      'Ketik atau tempel tulisan Latin di kotak alih aksara. Aksara Kawi langsung muncul di sebelahnya. Sorot atau sentuh suku kata untuk melihat uraiannya, misalnya rma pada karma = layar, lalu ma. Untuk arah sebaliknya, pilih Aksara → Latin.',
      f'Ketik atau tempel tulisan Latin di <a href="#alat">kotak alih aksara</a>. Aksara Kawi langsung muncul di sebelahnya. Sorot atau sentuh suku kata untuk melihat uraiannya, misalnya <i>rma</i> pada <i>karma</i> <span class="aks" lang="kaw-Kawi">{CONTOH_KARMA}</span> = layar, lalu ma. Untuk arah sebaliknya, pilih <b>Aksara → Latin</b>.'),
@@ -415,8 +415,8 @@ s = s[:ld_awal] + '\n' + json.dumps(ld, ensure_ascii=False, indent=1) + '\n' + s
 # ---------------- Footer ----------------
 rep('<div class="pamit aks" lang="jv-Java">ꦩꦠꦸꦂ ꦤꦸꦮꦸꦤ꧀<small>Matur nuwun</small></div>\n    <p class="nuhun">kepada Allah dan keluargaku.</p>',
     f'<div class="pamit aks" lang="kaw-Kawi">{RAHAYU}<small>Rahayu</small></div>\n    <p class="nuhun">Terima kasih kepada Allah dan keluargaku.</p>')
-rep('Aksara Jawa di halaman ini ditampilkan dengan font <a href="https://fonts.google.com/noto/specimen/Noto+Sans+Javanese">Noto Sans Javanese</a> (SIL Open Font License 1.1).\n    Ingin menulis aksara Sunda? Buka <a href="../sunda/">alih aksara Sunda</a>.',
-    'Aksara Kawi di halaman ini ditampilkan dengan font <a href="https://fonts.google.com/noto/specimen/Noto+Sans+Kawi">Noto Sans Kawi</a> (SIL Open Font License 1.1).\n    Ingin menulis aksara lain? Buka <a href="../jawa/">alih aksara Jawa</a> atau <a href="../sunda/">alih aksara Sunda</a>.')
+rep('Aksara Jawa di halaman ini ditampilkan dengan font <a href="https://fonts.google.com/noto/specimen/Noto+Sans+Javanese">Noto Sans Javanese</a> (SIL Open Font License 1.1).\n    Ingin menulis aksara lain? Buka <a href="../sunda/">alih aksara Sunda</a>, <a href="../kawi/">alih aksara Kawi</a>, <a href="../bali/">alih aksara Bali</a>, atau lihat semua aksara di <a href="../">aksara.terus.in</a>.',
+    'Aksara Kawi di halaman ini ditampilkan dengan font <a href="https://fonts.google.com/noto/specimen/Noto+Sans+Kawi">Noto Sans Kawi</a> (SIL Open Font License 1.1).\n    Ingin menulis aksara lain? Buka <a href="../jawa/">alih aksara Jawa</a>, <a href="../sunda/">alih aksara Sunda</a>, <a href="../bali/">alih aksara Bali</a>, atau lihat semua aksara di <a href="../">aksara.terus.in</a>.')
 rep('<small class="kredit">Font Noto Sans Javanese © The Noto Project Authors, SIL Open Font License 1.1.</small>',
     '<small class="kredit">Font Noto Sans Kawi © The Noto Project Authors, SIL Open Font License 1.1.</small>')
 s = s.replace('Tulis%20aksara%20Jawa%20lengkap%20dengan%20pasangannya', 'Tulis%20aksara%20Kawi%20lengkap%20dengan%20pasangannya')
