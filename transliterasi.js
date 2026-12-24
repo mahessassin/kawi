@@ -50,6 +50,7 @@
     return teks.normalize('NFC').toLowerCase()
       .replace(/[əë]/g, 'ĕ').replace(/[éèêē]/g, 'e').replace(/[ôō]/g, 'o')
       .replace(/(?<=^|[\s\p{L}'])\.([tdnsrlmh])/gu, (m, b) => ({ t: 'ṭ', d: 'ḍ', n: 'ṇ', s: 'ṣ', r: 'ṛ', l: 'ḷ', m: 'ṁ', h: 'ḥ' })[b])
+      .replace(/[mṁṃ]\u0310/g, '\u0310')     // m̐ = candrabindu (ardhacandra), diwakili U+0310 sampai dianalisis
       .replace(/ṃ/g, 'ṁ').replace(/ṙ/g, 'ṛ')
       .replace(/aa/g, 'ā').replace(/ii/g, 'ī').replace(/uu/g, 'ū').replace(/ṛṛ/g, 'ṝ')
       .replace(/ng/g, 'ṅ').replace(/ny/g, 'ñ').replace(/sh/g, 'ś')
@@ -94,6 +95,12 @@
         continue;
       }
 
+      if (x === '\u0310') {                                              // candrabindu
+        if (cur && !mati) tambah(CANDRABINDU, 'm\u0310', 'ardhacandra (m\u0310)');
+        else seg.push({ a: CANDRABINDU, l: 'm\u0310', k: ['ardhacandra'] });
+        sesudahVokal = false;
+        continue;
+      }
       if (x === 'ṁ' || x === 'ḥ') {                                       // anusvara (cĕcak), visarga (wignyan)
         if (cur && !mati) tambah(x === 'ṁ' ? ANUSVARA : VISARGA, x, x === 'ṁ' ? 'cĕcak (ṁ)' : 'wignyan (ḥ)');
         else seg.push({ a: x === 'ṁ' ? ANUSVARA : VISARGA, l: x, k: [x === 'ṁ' ? 'cĕcak' : 'wignyan'] });
@@ -169,7 +176,7 @@
       if (c === K(0x11F04) && cs[i + 1] === K(0x11F40)) { out += 'ĕ'; i += 2; continue; }
       if (c in BALIK_S) { out += BALIK_S[c]; i++; continue; }
       if (c === ANUSVARA) { out += 'ṅ'; i++; continue; }
-      if (c === CANDRABINDU) { out += 'ṁ'; i++; continue; }
+      if (c === CANDRABINDU) { out += 'm\u0310'; i++; continue; }
       if (c === VISARGA) { out += 'h'; i++; continue; }
       if (c === DANDA) { out += ','; i++; continue; }
       if (c === DANDA2) { out += '.'; i++; continue; }

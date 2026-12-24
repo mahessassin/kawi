@@ -224,13 +224,15 @@ HURUF_JS = r'''  const tile = (aks, lat, nama, sisipan = lat) =>
   $('g-swara').innerHTML = ['a', 'ā', 'i', 'ī', 'u', 'ū', 'ṛ', 'ṝ', 'ḷ', 'ḹ', 'e', 'ai', 'o'].map(l => tile(SWARA[l], l)).join('');
   $('g-wyanjana').innerHTML = KONS.map(l => tile(WYANJANA[l], l + 'a')).join('');
   // Pasangan ditampilkan menempel pada lingkaran titik (◌) sebagai pengganti aksara di depannya
-  $('g-pasangan').innerHTML = KONS.filter(l => l !== 'jñ').map(l => tile('◌' + K(0x11F42) + WYANJANA[l], l + 'a')).join('');
-  const SANDHANGAN = [['kā', 'tarung'], ['ki', 'wulu'], ['kī', 'wulu dirgha'], ['ku', 'suku'], ['kū', 'suku dirgha'], ['kṛ', 'ṛ'],
-    ['ke', 'taling'], ['kai', 'dirgha mure'], ['ko', 'taling tarung'], ['kĕ', 'pĕpĕt'], ['kaṁ', 'cĕcak'], ['kah', 'wignyan'], ['kar', 'layar'], ['k', 'pangkon']];
-  $('g-sandhangan').innerHTML = SANDHANGAN.map(([l, n]) => tile(l === 'kar' ? K(0x11F12) + K(0x11F02) + '◌' : alihAksara(l), l, n, l === 'kar' ? 'kar' : l)).join('');
+  $('g-pasangan').innerHTML = KONS.map(l => tile('◌' + K(0x11F42) + WYANJANA[l], l + 'a')).join('');
+  const SANDHANGAN = [['kā', 'tarung'], ['ki', 'wulu'], ['kī', 'wulu dirgha'], ['ku', 'suku'], ['kū', 'suku dirgha'], ['kṛ', 'ṛ'], ['kṝ', 'ṛ panjang'],
+    ['ke', 'taling'], ['kai', 'dirgha mure'], ['ko', 'taling tarung'], ['kĕ', 'pĕpĕt'], ['kaṁ', 'cĕcak'], ['kam̐', 'ardhacandra'], ['kah', 'wignyan'], ['kar', 'layar'], ['k', 'pangkon']];
+  $('g-sandhangan').innerHTML = SANDHANGAN.map(([l, n]) => tile(l === 'kar' ? K(0x11F12) + K(0x11F02) + '◌' : alihAksara(l), l, n, l === 'kar' ? 'kar' : l)).join('')
+    // Tarung bentuk lain: hanya variasi tulisan, tidak punya ejaan Latin sendiri
+    + tile(K(0x11F12) + K(0x11F35), 'kā', 'tarung bentuk lain', '');
   $('g-angka').innerHTML = [...Array(10)].map((_, i) => tile(K(0x11F50 + i), String(i))).join('');
-  const PADA = [[0x11F43, ',', 'danda'], [0x11F44, '.', 'danda ganda'], [0x11F45, '', 'tanda bagian'], [0x11F46, '', 'tanda bagian lain'], [0x11F47, '', 'bunga'],
-    [0x11F49, '', 'titik'], [0x11F4A, '', 'titik dua'], [0x11F4B, '', 'titik tiga'], [0x11F4C, '', 'lingkaran'], [0x11F4E, '', 'pilin'], [0x11F4F, '', 'pilin penutup']];
+  const PADA = [[0x11F43, ',', 'danda'], [0x11F44, '.', 'danda ganda'], [0x11F45, '', 'tanda bagian'], [0x11F46, '', 'tanda bagian lain'], [0x11F47, '', 'bunga'], [0x11F48, '', 'pengisi ruang'],
+    [0x11F49, '', 'titik'], [0x11F4A, '', 'titik dua'], [0x11F4B, '', 'titik tiga'], [0x11F4C, '', 'lingkaran'], [0x11F4D, '', 'lingkaran penuh'], [0x11F4E, '', 'pilin'], [0x11F4F, '', 'pilin penutup']];
   $('g-pada').innerHTML = PADA.map(([c, l, n]) => tile(K(c), l, n, l || K(c))).join('');
   document.querySelector('.ref').addEventListener('click', e => {
     const b = e.target.closest('.tile'); if (!b || !b.dataset.s) return;
