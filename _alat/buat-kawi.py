@@ -5,6 +5,8 @@ SUMBER = os.path.join(os.path.dirname(__file__), '..', '..', 'alih-aksara-jawa',
 TUJUAN = os.path.join(os.path.dirname(__file__), '..', 'index.html')
 MESIN = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'transliterasi.js'))
 s = open(SUMBER).read()
+# Buang bagian khusus Jawa (pangrangkep, tanda hiasan) yang ditandai JAWA-SAJA
+s = re.sub(r'(?m)^[ \t]*(?:<!-- JAWA-SAJA -->.*?<!-- /JAWA-SAJA -->|/\* JAWA-SAJA \*/.*?/\* /JAWA-SAJA \*/)\n|<!-- JAWA-SAJA -->.*?<!-- /JAWA-SAJA -->|/\* JAWA-SAJA \*/.*?/\* /JAWA-SAJA \*/', '', s, flags=re.S)
 
 def kawi(*teks, pasangan=True):
     js = 'const J=require(%s);console.log(JSON.stringify(%s.map(t=>J.alihAksara(t,{pasangan:%s}))))' % (
@@ -506,7 +508,9 @@ rep("  $('m-spasi').addEventListener('click', () => setSpasi(true));",
 rep("  window.editorAksara = {\n    muat(src, opsi = {}) {", "  window.editorAksara = {\n    segarkan() { gambar(); },\n    muat(src, opsi = {}) {")
 s = s.replace('</body>', ketik.dialog() + '\n' + ketik.skrip('#latin, #g-src') + '\n</body>', 1) if s.count('</body>') == 1 else s
 assert s.count('</body>') == 1, s.count('</body>')
-import motif
+import motif, hias
 s = motif.pasang(s, 'kawi', '#33231b')
+s = hias.pasang(s, [('{', '𑽎', 'pilin, hiasan pembuka (atau ketik {)'), ('}', '𑽏', 'pilin penutup (atau ketik })'), ('𑽅', '𑽅', 'tanda bagian'), ('𑽆', '𑽆', 'tanda bagian lain'), ('𑽇', '𑽇', 'bunga'), ('𑽈', '𑽈', 'pengisi ruang'), ('𑽌', '𑽌', 'lingkaran'), ('𑽍', '𑽍', 'lingkaran penuh'), ('𑽉', '𑽉', 'titik'), ('𑽊', '𑽊', 'titik dua'), ('𑽋', '𑽋', 'titik tiga')], 'Aksara Kawi', bingkai=('𑽎', '𑽏', 'pilin'),
+               catatan=' Ketik <b>{</b> dan <b>}</b> untuk pilin pembuka dan penutup <span class="aks">𑽎 𑽏</span>; tanda hiasan lain ada di bawah Contoh.')
 open(TUJUAN, 'w').write(s)
 print('selesai', len(s))

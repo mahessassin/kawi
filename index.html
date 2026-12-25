@@ -231,6 +231,15 @@ button.utama:hover{filter:brightness(1.08)}
 .contoh button{background:var(--hover);border:1px solid var(--line);padding:0 16px;min-height:40px;color:var(--ink);font-family:var(--serif);font-size:18px;box-shadow:0 1px 2px #33231b14}
 .contoh button:hover{background:var(--card);border-color:var(--aksen);color:var(--aksen)}
 .contoh button:active{transform:translateY(1px)}
+.papan-hias{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.papan-hias::before{content:'Tanda hiasan';width:100%;font-size:13px;letter-spacing:.04em;color:var(--soft)}
+.papan-hias button.aks{min-width:46px;min-height:42px;padding:0 12px;border-radius:12px;background:var(--hover);font-size:24px;font-weight:400;line-height:1}
+.papan-hias button.aks:hover{border-color:var(--aksen);color:var(--aksen)}
+.kartu[data-arah=maju] #latin{font-family:var(--serif),'Aksara Kawi',sans-serif}
+#g-src{font-family:var(--serif),'Aksara Kawi',sans-serif}
+@media (max-width:640px){.papan-hias{order:8}}
+#g-hias-baris .aks{font-size:17px;line-height:1}
+.gb-panel.kosong #g-hias-baris{display:none}
 .atur{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 28px;margin-top:10px}
 .atur label{font-size:13px;color:var(--soft)}
 input[type=range]{width:100%;height:36px;accent-color:var(--aksen)}
@@ -724,8 +733,9 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
         <button type="button" id="hapus">Kosongkan</button>
       </div>
       <div class="row contoh" id="contoh" aria-label="Contoh"></div>
+      <div class="papan-hias hanya-maju" id="papan-hias" role="group" aria-label="Sisipkan tanda hiasan"><button type="button" class="aks" data-s="{" title="pilin, hiasan pembuka (atau ketik {)" aria-label="Sisipkan pilin, hiasan pembuka (atau ketik {)">𑽎</button><button type="button" class="aks" data-s="}" title="pilin penutup (atau ketik })" aria-label="Sisipkan pilin penutup (atau ketik })">𑽏</button><button type="button" class="aks" data-s="𑽅" title="tanda bagian" aria-label="Sisipkan tanda bagian">𑽅</button><button type="button" class="aks" data-s="𑽆" title="tanda bagian lain" aria-label="Sisipkan tanda bagian lain">𑽆</button><button type="button" class="aks" data-s="𑽇" title="bunga" aria-label="Sisipkan bunga">𑽇</button><button type="button" class="aks" data-s="𑽈" title="pengisi ruang" aria-label="Sisipkan pengisi ruang">𑽈</button><button type="button" class="aks" data-s="𑽌" title="lingkaran" aria-label="Sisipkan lingkaran">𑽌</button><button type="button" class="aks" data-s="𑽍" title="lingkaran penuh" aria-label="Sisipkan lingkaran penuh">𑽍</button><button type="button" class="aks" data-s="𑽉" title="titik" aria-label="Sisipkan titik">𑽉</button><button type="button" class="aks" data-s="𑽊" title="titik dua" aria-label="Sisipkan titik dua">𑽊</button><button type="button" class="aks" data-s="𑽋" title="titik tiga" aria-label="Sisipkan titik tiga">𑽋</button></div>
       <p class="cat hanya-balik">Tempel tulisan aksara Kawi di sini. Hasilnya mengikuti ejaan yang dipilih: ilmiah (ĕ untuk pĕpĕt) atau sehari-hari (e untuk pĕpĕt, é untuk taling).</p>
-      <p class="cat hanya-maju"><span class="cat-ilmiah">Ejaan ilmiah Jawa Kuno: <b>e</b> = taling, <b>ĕ</b> = pĕpĕt, <b>o</b> = taling tarung.</span><span class="cat-sehari">Ejaan sehari-hari: <b>e</b> = pĕpĕt, <b>.e</b> atau <b>é</b> = taling, <b>o</b> = taling tarung, <b>sy</b> = ś.</span> Ketikan mudah: <b>aa</b> → ā, <b>.t</b> → ṭ, <b>.s</b> → ṣ, <span class="cat-ilmiah"><b>sh</b> → ś, </span><b>ng</b> → ṅ, <b>ny</b> → ñ, dan lainnya (<button type="button" class="lihat-pintasan" data-pintasan>lihat semua pintasan</button>), atau pakai tombol huruf di atas. Vokal di awal kata ditulis dengan aksara swara. Koma dan titik menjadi danda <span class="aks">𑽃</span> dan danda ganda <span class="aks">𑽄</span>.</p>
+      <p class="cat hanya-maju"><span class="cat-ilmiah">Ejaan ilmiah Jawa Kuno: <b>e</b> = taling, <b>ĕ</b> = pĕpĕt, <b>o</b> = taling tarung.</span><span class="cat-sehari">Ejaan sehari-hari: <b>e</b> = pĕpĕt, <b>.e</b> atau <b>é</b> = taling, <b>o</b> = taling tarung, <b>sy</b> = ś.</span> Ketikan mudah: <b>aa</b> → ā, <b>.t</b> → ṭ, <b>.s</b> → ṣ, <span class="cat-ilmiah"><b>sh</b> → ś, </span><b>ng</b> → ṅ, <b>ny</b> → ñ, dan lainnya (<button type="button" class="lihat-pintasan" data-pintasan>lihat semua pintasan</button>), atau pakai tombol huruf di atas. Vokal di awal kata ditulis dengan aksara swara. Koma dan titik menjadi danda <span class="aks">𑽃</span> dan danda ganda <span class="aks">𑽄</span>. Ketik <b>{</b> dan <b>}</b> untuk pilin pembuka dan penutup <span class="aks">𑽎 𑽏</span>; tanda hiasan lain ada di bawah Contoh.</p>
     </div>
     <div class="kolom">
       <div class="lbl lbl-hasil"><span><span id="lbl-kanan">Aksara Kawi</span> <span class="aks hanya-maju" aria-hidden="true">𑼄𑼒𑽂𑼱𑼬 𑼒𑼮𑼶</span></span>
@@ -838,6 +848,7 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
           <button type="button" data-spasi="false">Tanpa spasi</button>
           <button type="button" data-spasi="true">Berspasi</button>
         </div>
+        <div class="seg" role="group" aria-label="Hiasan aksara" id="g-hias-baris"><button type="button" data-hias="hias" title="Apit tulisan dengan pilin">Bingkai <span class="aks">𑽎 𑽏</span></button></div>
         </div>
       </fieldset>
 
@@ -1125,6 +1136,7 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
 
   const setUkuran = v => { hasil.style.setProperty('--ukuran', v + 'px'); $('ukuran-n').textContent = v; };
 
+  $('papan-hias').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sisip(b.dataset.s); });
   const sisip = s => {
     const a = latin.selectionStart, b = latin.selectionEnd;
     latin.setRangeText(s, a, b, 'end');
@@ -1323,7 +1335,7 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
   const lapisBaru = (o = {}) => Object.assign({
     id: ++nomor, src: 'Rahayu', jenis: 'aksara', x: .5, y: .5, ukuran: 130, ukuranLatin: 44, tebal: 500, rot: 0, rata: 'center',
     warna: '#33231b', garis: 0, warnaGaris: '#ffffff', bayang: 0, kotak: 'tidak', warnaKotak: '#fdfcf8', opKotak: .9,
-    gaya: 'polos', bingkai: 'tidak', bayangKotak: 0, kabur: 0, pasangan: true, spasi: false, manual: false, pasanganWarna: ['#33231b', '#fdfcf8']
+    gaya: 'polos', bingkai: 'tidak', bayangKotak: 0, kabur: 0, pasangan: true, spasi: false, hias: false, manual: false, pasanganWarna: ['#33231b', '#fdfcf8']
   }, o);
   const st = {
     rasio: '1:1', latar: 'gading', pola: 'tidak', polaOp: .1, polaUk: .7, alamat: true, alamatWarna: '#33231b', fotoX: .5, fotoY: .5, fotoZoom: 1, latarSendiri: '#d9c7a3', foto: null, gelap: .2, pilih: 0,
@@ -1361,6 +1373,11 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
       garisSumber.forEach(runs => baris.push({
         runs: runs.map(r => ({ t: alihAksara(r.t, { pasangan: true, spasi: L.spasi === true }), font: huruf(r, L.tebal) })),
         dasar: huruf({}, L.tebal), s: L.ukuran, h: L.ukuran * 2.0, garis: 1, rapat: L.spasi !== true }));
+      if (L.hias && baris.length) {   // bingkai: 𑽎 di awal baris pertama, 𑽏 di akhir baris terakhir
+        const a = baris[0], z = baris[baris.length - 1];
+        a.runs.length ? (a.runs[0].t = '𑽎' + a.runs[0].t) : a.runs.push({ t: '𑽎', font: a.dasar });
+        z.runs.length ? (z.runs[z.runs.length - 1].t += '𑽏') : z.runs.push({ t: '𑽏', font: z.dasar });
+      }
     }
     if (L.jenis !== 'aksara') {
       const s = L.jenis === 'latin' ? L.ukuran : L.ukuranLatin, tb = L.jenis === 'latin' ? 500 : 400;
@@ -1719,6 +1736,7 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
     $('g-src').value = L.src;
     tekan($('g-jenis'), 'jenis', L.jenis); tekan($('g-rata'), 'rata', L.rata); tekan($('g-gaya'), 'gaya', L.gaya);
     tekan($('g-spasi-baris'), 'spasi', L.spasi === true); $('g-spasi-baris').hidden = L.jenis === 'latin';
+    $('g-hias-baris').hidden = L.jenis === 'latin'; for (const b of $('g-hias-baris').children) b.setAttribute('aria-pressed', !!L[b.dataset.hias]);
     $('g-ukuran').value = L.ukuran; $('g-ukuran-n').textContent = L.ukuran;
     $('g-ukl').value = L.ukuranLatin; $('g-ukl-n').textContent = L.ukuranLatin;
     $('g-ukl-baris').hidden = L.jenis !== 'dua';
@@ -1966,6 +1984,7 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
     t.dispatchEvent(new Event('input'));
   });
   $('g-spasi-baris').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel().spasi = b.dataset.spasi === 'true'; isiPanel(); ubah(); });
+  $('g-hias-baris').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const L = sel(); L[b.dataset.hias] = !L[b.dataset.hias]; isiPanel(); ubah(); });
   $('g-jenis').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel().jenis = b.dataset.jenis; isiPanel(); ubah(); });
   $('g-rata').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel().rata = b.dataset.rata; isiPanel(); ubah(); });
   $('g-gaya').addEventListener('click', e => {

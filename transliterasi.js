@@ -73,7 +73,8 @@
       .replace(/(?<=^|[\s\p{L}'])\.([tdnsrlmhTDNSRLMH])/gu, (m, b) => besar(b, { t: 'ṭ', d: 'ḍ', n: 'ṇ', s: 'ṣ', r: 'ṛ', l: 'ḷ', m: 'ṁ', h: 'ḥ' }[b.toLowerCase()]))
       .replace(/(?<=^|[\s\p{L}'])\.([eE])/gu, (m, b) => (b === 'E' ? 'É' : 'é'))
       .replace(/n'y/gi, m => m.replace("'", ''))
-      .replace(/aa|ii|uu/gi, m => besar(m, { aa: 'ā', ii: 'ī', uu: 'ū' }[m.toLowerCase()]));
+      .replace(/aa|ii|uu/gi, m => besar(m, { aa: 'ā', ii: 'ī', uu: 'ū' }[m.toLowerCase()]))
+      .replace(/[{}\u{11F45}-\u{11F4F}]/gu, '').replace(/ {2,}/g, ' ');   // kurung pilin dan tanda hiasan tidak punya bacaan Latin
   }
   const namaKons = x => `${x}a`;
 
@@ -147,6 +148,7 @@
       if (/^[0-9]+$/.test(x)) seg.push({ a: [...x].map(d => ANGKA[d]).join(''), l: x, k: ['angka'] });
       else if (x === ',') seg.push({ a: DANDA, l: x, k: ['carik (danda)'] });
       else if (x === '.') seg.push({ a: DANDA2, l: x, k: ['pasalinan (danda ganda)'] });
+      else if (x === '{' || x === '}') seg.push({ a: K(x === '{' ? 0x11F4E : 0x11F4F), l: x, k: [x === '{' ? 'pilin, hiasan pembuka' : 'pilin penutup'] });   // {Swasti} → 𑽎…𑽏
       else if (x !== "'") seg.push({ a: x, l: x, k: [] });
       cur = null;
     }
