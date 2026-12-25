@@ -164,8 +164,10 @@ rep('<li class="teks"><a href="#paribasan">Paribasan</a></li>', '<li class="teks
 rep('<p class="salam"><span class="aks" lang="jv-Java">ꦱꦸꦒꦼꦁ ꦫꦮꦸꦃ</span> Sugeng rawuh</p>',
     f'<p class="salam"><span class="aks" lang="kaw-Kawi">{SALAM}</span> Swasti, salam sejahtera</p>')
 rep('<h1>Alih aksara <i>Jawa</i></h1>', '<h1>Alih aksara <i>Kawi</i></h1>')
+# Tautan ke Belajar aksara Kawi (bagian JAWA-SAJA untuk Belajar Jawa sudah dibuang)
+rep('<li class="teks"><a href="dokumen/">Dokumen</a></li>', '<li class="teks"><a href="dokumen/">Dokumen</a></li><li class="teks"><a href="belajar/">Belajar</a></li>')
 rep('<a href="#paribasan">Paribasan</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a class="ganti-basa" href="../sunda/">Aksara Sunda</a>',
-    '<a href="#kutipan">Kutipan</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a class="ganti-basa" href="../jawa/">Aksara Jawa</a>')
+    '<a href="#kutipan">Kutipan</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a href="belajar/">Belajar</a><a class="ganti-basa" href="../jawa/">Aksara Jawa</a>')
 rep('<p class="lead">Ketik dalam huruf Latin, aksara Jawa langsung muncul, lengkap dengan pasangan dan sandhangan. Bisa juga sebaliknya, dari aksara ke Latin.</p>',
     '<p class="lead">Aksara prasasti dan lontar Jawa Kuno. Ketik dalam huruf Latin, aksara Kawi langsung muncul, lengkap dengan pasangan, sandhangan, dan layar. Bisa juga sebaliknya.</p>')
 seg = json.loads(subprocess.check_output(['node', '-e', 'const J=require(%s);console.log(JSON.stringify(J.analisis("Aksara Kawi").map(s=>[s.a,s.l])))' % json.dumps(MESIN)]))
@@ -332,6 +334,7 @@ HURUF_HTML = f'''<section class="ref" id="huruf"><div class="wrap">
     <h2>Huruf dan sandhangan</h2>
     <span class="aks" aria-hidden="true">{JUDUL}</span>
     <p class="cat">Klik huruf untuk menambahkannya ke kotak Latin.</p>
+    <p class="cat">Ingin belajar dari dasar? Ikuti <a href="belajar/">7 pelajaran aksara Kawi</a>, lengkap dengan latihan.</p>
   </div>
   <h3>Swara <span class="aks" aria-hidden="true">{SWARA_A}</span><small>vokal mandiri, untuk vokal di awal kata atau sesudah vokal lain</small></h3>
   <div class="grid" id="g-swara"></div>

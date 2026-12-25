@@ -1,0 +1,109 @@
+slug: kutipan
+nama: Membaca kutipan
+label: kutipan
+nama_panjang: Membaca kutipan Jawa Kuno dan Sanskerta dalam aksara Kawi
+judul: Membaca Kutipan Kakawin dan Prasasti dalam Aksara Kawi: Latihan dengan Arti
+deskripsi: Pelajaran 7 belajar aksara Kawi: membaca kutipan terkenal seperti Bhinnêka tunggal ika, Sumpah Palapa, dan pembuka prasasti dalam aksara Kawi, dengan spasi atau tanpa spasi seperti prasasti, lengkap dengan arti, sumber, dan latihan interaktif. Gratis.
+ajarkan: Membaca kalimat Jawa Kuno dan Sanskerta dalam aksara Kawi
+ringkas: Semua pelajaran dipakai sekaligus: membaca <i>Bhinnêka tunggal ika</i>, Sumpah Palapa, dan kutipan lain, dengan atau tanpa spasi.
+h1: Membaca kutipan
+lead: Sekarang saatnya membaca kalimat utuh. Kutipan di bawah ini berasal dari kakawin, prasasti, dan kitab Sanskerta, dan memakai hampir semua yang sudah kamu pelajari.
+=== isi
+  <section>
+    <h2>Cara membaca kalimat panjang</h2>
+    <div class="aturan">
+      <div><h3><span class="no">1</span>Cari aksara dasarnya</h3><p>Setiap wyañjana, aksara swara, atau pasangan adalah awal suku kata baru. Baca satu per satu dari kiri.</p></div>
+      <div><h3><span class="no">2</span>Lihat sandhangannya</h3><p>Lihat tanda di atas, bawah, kiri, dan kanan aksara itu. Ingat bahwa taling di kiri dibaca sesudah aksaranya, dan layar di atas sebuah aksara adalah <i>r</i> milik suku kata sebelumnya.</p></div>
+      <div><h3><span class="no">3</span>Pasangan berarti konsonan sebelumnya mati</h3><p>Kalau ada pasangan, bunyi <i>a</i> aksara di atasnya hilang. Dalam tulisan tanpa spasi, di sinilah sering ada batas kata.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Enam kutipan</h2>
+    <p>Coba baca aksaranya dulu, baru buka bacaan dan artinya. Pilih <b>Tanpa spasi</b> untuk berlatih membaca seperti prasasti.</p>
+    <div class="seg-pb" role="group" aria-label="Cara menulis">
+      <button type="button" class="biasa" data-spasi="1" aria-pressed="true">Dengan spasi</button>
+      <button type="button" class="biasa" data-spasi="0" aria-pressed="false">Tanpa spasi</button>
+    </div>
+    <ol class="paribasan" id="daftar-pb"></ol>
+    <p class="cat">Huruf <i>ê</i> pada <i>Bhinnêka</i> dan <i>sakêng</i> menandai dua vokal yang melebur (<i>bhinna</i> + <i>ika</i>) dan dibaca taling.</p>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca">
+      <div class="latihan-kepala"><h3>1 · Kutipan mana ini?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="arti">
+      <div class="latihan-kepala"><h3>2 · Apa artinya?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tradisional">
+      <div class="latihan-kepala"><h3>3 · Baca tanpa spasi</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Selamat, kamu sudah menyelesaikan semua pelajaran!</b> Lanjutkan dengan menulis kutipan favoritmu di alat, atau buat dokumen lengkap di <a href="../../dokumen/">Dokumen aksara Kawi</a>.</p>
+      <a class="tombol" href="../../#kutipan">Lihat kutipan di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara } = window.AksaraKawi;
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+  const aks = (p, spasi) => alihAksara(p, { pasangan: true, spasi, ejaan: 'ilmiah' });
+  // Tanda petik di n'y hanya memisahkan n dan y untuk mesin; tidak ditampilkan
+  const latin = p => p.replace(/'/g, '');
+
+  const PB = [
+    ['Bhinnêka tunggal ika tan hana dharma mangrwa.', 'Berbeda-beda, tetapi satu jua; tidak ada kebenaran yang mendua.', 'Kakawin Sutasoma 139.5, Mpu Tantular, abad ke-14'],
+    ['Ambĕk sang paramārthapaṇḍita huwus limpad sakêng śūn\'yatā.', 'Batin sang bijak yang memahami hakikat tertinggi telah menembus kehampaan.', 'Kakawin Arjunawiwāha 1.1, Mpu Kanwa, abad ke-11'],
+    ['Swasti śrī śakawarṣātīta.', 'Selamat sejahtera! Tahun Saka yang telah berlalu…', 'Pembuka baku prasasti Jawa Kuno'],
+    ['Lamun huwus kalah nusantara isun amukti palapa.', 'Jika Nusantara telah takluk, barulah aku melepas puasa (palapa).', 'Sumpah Palapa Gajah Mada, dalam Pararaton (Jawa Pertengahan)'],
+    ['Dharmo rakṣati rakṣitaḥ.', 'Dharma melindungi mereka yang menjaganya.', 'Sanskerta, Manusmṛti 8.15'],
+    ['Satyam ewa jayate.', 'Hanya kebenaran yang menang.', 'Sanskerta, Muṇḍaka Upaniṣad 3.1.6']
+  ];
+
+  const daftar = document.getElementById('daftar-pb');
+  const gambar = spasi => {
+    daftar.innerHTML = PB.map(([p, a, s]) => `<li><span class="aks" lang="kaw-Kawi">${aks(p, spasi)}</span><details><summary>Lihat bacaan dan arti</summary><i>${latin(p)}</i><small>${a} <br>${s}</small></details></li>`).join('');
+  };
+  document.querySelectorAll('[data-spasi]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-spasi]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    gambar(b.dataset.spasi === '1');
+  }));
+  gambar(true);
+
+  const soalBaca = spasi => () => {
+    const p = pilih(PB), lain = acak(PB.filter(x => x !== p)).slice(0, 3);
+    return {
+      kunci: p[0] + spasi,
+      soal: `<span class="aks" lang="kaw-Kawi" style="font-size:clamp(28px,5.5vw,42px)">${aks(p[0], spasi)}</span>`,
+      ket: spasi ? 'Kutipan ini dibaca…' : 'Ditulis tanpa spasi. Dibaca…',
+      pilihan: acak([p, ...lain]).map(x => ({ isi: `<i>${latin(x[0])}</i>`, benar: x === p })),
+      pujian: `Benar! ${latin(p[0])} ${p[1]}`,
+      koreksi: `Belum tepat. Itu ${latin(p[0])} ${p[1]}`
+    };
+  };
+  latihan(document.getElementById('baca'), { jumlah: 6, buat: soalBaca(true) });
+
+  latihan(document.getElementById('arti'), {
+    jumlah: 6,
+    buat: () => {
+      const p = pilih(PB), lain = acak(PB.filter(x => x !== p)).slice(0, 2);
+      return {
+        kunci: p[0],
+        soal: `<span class="aks" lang="kaw-Kawi" style="font-size:clamp(28px,5.5vw,42px)">${aks(p[0], true)}</span>`,
+        ket: 'Apa arti kutipan ini?',
+        pilihan: acak([p, ...lain]).map(x => ({ isi: x[1], benar: x === p })),
+        pujian: `Benar! ${latin(p[0])} (${p[2]})`,
+        koreksi: `Belum tepat. Itu ${latin(p[0])} ${p[1]}`
+      };
+    }
+  });
+
+  latihan(document.getElementById('tradisional'), { jumlah: 6, buat: soalBaca(false) });
