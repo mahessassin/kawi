@@ -413,8 +413,8 @@ for node in ld['@graph']:
 s = s[:ld_awal] + '\n' + json.dumps(ld, ensure_ascii=False, indent=1) + '\n' + s[ld_akhir:]
 
 # ---------------- Footer ----------------
-rep('<div class="pamit aks" lang="jv-Java">ꦩꦠꦸꦂ ꦤꦸꦮꦸꦤ꧀<small>Matur nuwun</small></div>\n    <p class="nuhun">kepada Allah dan keluargaku.</p>',
-    f'<div class="pamit aks" lang="kaw-Kawi">{RAHAYU}<small>Rahayu</small></div>\n    <p class="nuhun">Terima kasih kepada Allah dan keluargaku.</p>')
+rep('<div class="pamit aks" lang="jv-Java">ꦩꦠꦸꦂ ꦤꦸꦮꦸꦤ꧀<small>Matur nuwun</small></div>\n    <p class="nuhun">kepada Allah dan semua pihak yang mendukung project ini.</p>',
+    f'<div class="pamit aks" lang="kaw-Kawi">{RAHAYU}<small>Rahayu</small></div>\n    <p class="nuhun">Terima kasih kepada Allah dan semua pihak yang mendukung project ini.</p>')
 rep('Aksara Jawa di halaman ini ditampilkan dengan font <a href="https://fonts.google.com/noto/specimen/Noto+Sans+Javanese">Noto Sans Javanese</a> (SIL Open Font License 1.1).\n    Ingin menulis aksara lain? Buka <a href="../sunda/">alih aksara Sunda</a>, <a href="../kawi/">alih aksara Kawi</a>, <a href="../bali/">alih aksara Bali</a>, <a href="../batak/">alih aksara Batak</a>, <a href="../rejang/">alih aksara Rejang</a>, <a href="../lontara/">alih aksara Lontara</a>, atau lihat semua aksara di <a href="../">aksara.terus.in</a>.',
     'Aksara Kawi di halaman ini ditampilkan dengan font <a href="https://fonts.google.com/noto/specimen/Noto+Sans+Kawi">Noto Sans Kawi</a> (SIL Open Font License 1.1).\n    Ingin menulis aksara lain? Buka <a href="../jawa/">alih aksara Jawa</a>, <a href="../sunda/">alih aksara Sunda</a>, <a href="../bali/">alih aksara Bali</a>, <a href="../batak/">alih aksara Batak</a>, <a href="../rejang/">alih aksara Rejang</a>, <a href="../lontara/">alih aksara Lontara</a>, atau lihat semua aksara di <a href="../">aksara.terus.in</a>.')
 rep('<small class="kredit">Font Noto Sans Javanese © The Noto Project Authors, SIL Open Font License 1.1.</small>',
