@@ -125,7 +125,7 @@ CSS_UTAMA = (
     '.dlg-pintasan .dlg-kepala{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 10px;position:sticky;top:0;background:var(--card);z-index:1}'
     '.dlg-pintasan h2{font:500 28px var(--serif);margin:0}'
     '.dlg-pintasan form{margin:0}'
-    '.tutup-pintasan{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}'
+    '.tutup-pintasan{flex:none;display:grid;place-items:center;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}'
     '.tutup-pintasan:hover{background:var(--hover)}'
     '.dlg-pintasan .dlg-isi{padding:0 20px 20px;font-size:14.5px;line-height:1.6}'
     '.dlg-pintasan h3{font:600 15px var(--sans);margin:14px 0 4px}'

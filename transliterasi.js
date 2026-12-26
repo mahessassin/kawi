@@ -82,7 +82,7 @@
   // pasangan: true = gugus konsonan memakai pasangan, false = pangkon
   // spasi: false = tulisan tradisional tanpa spasi (scriptio continua); konsonan akhir kata menyatu
   // dengan kata berikutnya: tan ana → 𑼡𑼥𑼥, pasangan dan layar ikut menyambung antarkata
-  function analisis(teks, { pasangan = true, spasi = true, ejaan } = {}) {
+  function analisisInti(teks, { pasangan = true, spasi = true, ejaan } = {}) {
     let t = siapkan(teks, ejaan).match(TOKEN) || [];
     if (!spasi) t = t.filter(x => !(x === ' ' || x === '\t' || x === '\u00A0' || x === '-'));
     const sambung = pasangan ? CONJOINER : KILLER;
@@ -157,6 +157,26 @@
     return seg.map(s => ({ a: s.a, l: s.l, k: s.k.filter(Boolean).join(' + ') }));
   }
 
+  // Tulis sesuai ucapan (pilihan, bawaannya mati): dua vokal yang bertemu disambung bunyi peluncur seperti
+  // ucapannya: i/é + vokal disisipi y (setiap → setiyap, siapa → siyapa), u/o + vokal disisipi w
+  // (keluarga → keluwarga, doa → dowa). Pilihan diatur dengan aturUcapan(true) atau opsi { ucapan: true }.
+  let ucapanAktif = false;
+  const aturUcapan = v => (ucapanAktif = !!v);
+  function sesuaiUcapan(teks) {
+    return String(teks).normalize('NFC')
+      .replace(/([iīIĪ])(?=[aeouéèêĕāōAEOUÉÈÊĔĀŌ])/gu, '$1y')
+      .replace(/([éèÉÈ])(?=[aouāōAOU])/gu, '$1y')
+      .replace(/([uūUŪ])(?=[aeioéèêĕāīōAEIOÉÈÊĔ])/gu, '$1w')
+      .replace(/([oōOŌ])(?=[aeéèAEÉÈ])/gu, '$1w')
+      // ai, au, dan aa di tengah kata dibaca terpisah (kain = ka-in, saat = sa-at), bukan diftong atau a panjang;
+      // ai dan au di akhir kata tetap diftong (pantai, pulau)
+      .replace(/([aA])(?=[iuIU]\p{L})|([aA])(?=[aA])/gu, (m, a, b) => (a || b) + "'");
+  }
+  function analisis(teks, opsi = {}) {
+    const ucapan = opsi && typeof opsi.ucapan === 'boolean' ? opsi.ucapan : ucapanAktif;
+    return analisisInti(ucapan ? sesuaiUcapan(teks) : teks, opsi);
+  }
+
   function alihAksara(teks, opsi) {
     return analisis(teks, opsi).map(s => s.a).join('');
   }
@@ -214,7 +234,7 @@
     hakCipta: '© 2026 Mahesa Muhammad Elba'
   });
 
-  root.AksaraKawi = { alihAksara, analisis, balik, siapkan, latinRapi, aturEjaan, EJAAN,
+  root.AksaraKawi = { aturUcapan, sesuaiUcapan, get ucapan() { return ucapanAktif; }, alihAksara, analisis, balik, siapkan, latinRapi, aturEjaan, EJAAN,
     get ejaan() { return ejaanAktif; }, WYANJANA, SWARA, VOKAL, ANUSVARA, VISARGA, REPHA, KILLER, CONJOINER, ANGKA, TENTANG };
   if (typeof module !== 'undefined') module.exports = root.AksaraKawi;
 })(typeof window !== 'undefined' ? window : globalThis);

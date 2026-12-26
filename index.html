@@ -220,6 +220,16 @@ button:hover{border-color:var(--ink)}
 button.utama{background:var(--aksen);border-color:var(--aksen);color:var(--aksen-ink)}
 button.utama:hover{filter:brightness(1.08)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.ucapan{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:999px;font:500 13px var(--sans);letter-spacing:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+.ucapan:hover{border-color:var(--aksen)}
+.ucapan input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--aksen);cursor:pointer}
+.ucapan:has(input:checked){background:var(--hover);color:var(--aksen);font-weight:600}
+.ucapan[hidden]{display:none}
+.ucapan-cat{display:block;margin-top:6px}
+.lbl-hasil .ucapan{order:9}
+.lbl-hasil:has(#ucapan-blok:not([hidden])){justify-content:flex-start;gap:8px}
+.lbl-hasil:has(#ucapan-blok:not([hidden]))>span:first-child{flex:1 0 100%}
+.lbl-hasil:has(#ucapan-blok:not([hidden])) .atur-kanan{justify-content:flex-start}
 .seg button{border:0;min-height:36px;padding:0 14px}
 .seg button[aria-pressed=true]{background:var(--hover);color:var(--aksen);font-weight:600}
 .lbl-hasil{align-items:center;flex-wrap:wrap}
@@ -412,7 +422,7 @@ select:focus-visible{outline:2px solid var(--aksen);outline-offset:3px}
 .lbl-alat button{white-space:nowrap}
 @media(max-width:440px){.lbl-alat .tbl-pintasan{padding:0 9px}.lbl-alat .lbl-pintasan{display:none}}
 .cat-sehari{display:none}:root[data-ejaan=sehari] .cat-ilmiah{display:none}:root[data-ejaan=sehari] .cat-sehari{display:inline}
-.tabel-pintasan{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}.tabel-pintasan th{text-align:left;font:600 12px var(--sans);color:var(--soft);padding:4px 8px;border-bottom:1px solid var(--line)}.tabel-pintasan td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tabel-pintasan td:first-child{white-space:nowrap;line-height:1.9}.tabel-pintasan .jadi{font-family:var(--serif);font-size:17px;white-space:nowrap}.tabel-pintasan td:last-child{color:var(--soft);font-size:13px}.tabel-pintasan .ak{font-family:'Aksara Kawi','Noto Sans Kawi',sans-serif;font-size:1.2em}.dlg-pintasan kbd{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--hover);border:1px solid var(--line);border-radius:6px;padding:1px 6px}.cat-sehari-blok{display:none}:root[data-ejaan=sehari] .cat-sehari-blok{display:block}:root[data-ejaan=sehari] .cat-ilmiah-blok{display:none}.tbl-pintasan{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13px var(--sans);cursor:pointer}.tbl-pintasan:hover{background:var(--hover)}.tbl-pintasan svg{flex-shrink:0}.lihat-pintasan{font:inherit;font-weight:600;color:var(--aksen);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}.dlg-pintasan{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 40px);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}.dlg-pintasan::backdrop{background:rgba(30,18,12,.45)}.dlg-pintasan .dlg-kepala{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 10px;position:sticky;top:0;background:var(--card);z-index:1}.dlg-pintasan h2{font:500 28px var(--serif);margin:0}.dlg-pintasan form{margin:0}.tutup-pintasan{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}.tutup-pintasan:hover{background:var(--hover)}.dlg-pintasan .dlg-isi{padding:0 20px 20px;font-size:14.5px;line-height:1.6}.dlg-pintasan h3{font:600 15px var(--sans);margin:14px 0 4px}.dlg-pintasan p{margin:0 0 6px;color:var(--soft);font-size:13.5px}
+.tabel-pintasan{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}.tabel-pintasan th{text-align:left;font:600 12px var(--sans);color:var(--soft);padding:4px 8px;border-bottom:1px solid var(--line)}.tabel-pintasan td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tabel-pintasan td:first-child{white-space:nowrap;line-height:1.9}.tabel-pintasan .jadi{font-family:var(--serif);font-size:17px;white-space:nowrap}.tabel-pintasan td:last-child{color:var(--soft);font-size:13px}.tabel-pintasan .ak{font-family:'Aksara Kawi','Noto Sans Kawi',sans-serif;font-size:1.2em}.dlg-pintasan kbd{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--hover);border:1px solid var(--line);border-radius:6px;padding:1px 6px}.cat-sehari-blok{display:none}:root[data-ejaan=sehari] .cat-sehari-blok{display:block}:root[data-ejaan=sehari] .cat-ilmiah-blok{display:none}.tbl-pintasan{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13px var(--sans);cursor:pointer}.tbl-pintasan:hover{background:var(--hover)}.tbl-pintasan svg{flex-shrink:0}.lihat-pintasan{font:inherit;font-weight:600;color:var(--aksen);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}.dlg-pintasan{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 40px);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}.dlg-pintasan::backdrop{background:rgba(30,18,12,.45)}.dlg-pintasan .dlg-kepala{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 10px;position:sticky;top:0;background:var(--card);z-index:1}.dlg-pintasan h2{font:500 28px var(--serif);margin:0}.dlg-pintasan form{margin:0}.tutup-pintasan{flex:none;display:grid;place-items:center;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}.tutup-pintasan:hover{background:var(--hover)}.dlg-pintasan .dlg-isi{padding:0 20px 20px;font-size:14.5px;line-height:1.6}.dlg-pintasan h3{font:600 15px var(--sans);margin:14px 0 4px}.dlg-pintasan p{margin:0 0 6px;color:var(--soft);font-size:13.5px}
 .papan{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 .papan button{min-width:40px;min-height:36px;padding:0 10px;font:400 20px/1 var(--serif);color:var(--aksen);background:var(--hover);border-color:var(--line)}
 .papan button:hover{border-color:var(--aksen)}
@@ -739,6 +749,7 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
     </div>
     <div class="kolom">
       <div class="lbl lbl-hasil"><span><span id="lbl-kanan">Aksara Kawi</span> <span class="aks hanya-maju" aria-hidden="true">𑼄𑼒𑽂𑼱𑼬 𑼒𑼮𑼶</span></span>
+        <label class="ucapan hanya-maju" id="ucapan-blok" title="Dua vokal yang bertemu disambung bunyi y atau w: setiap → setiyap, keluarga → keluwarga"><input type="checkbox" id="ucapan"> Sesuai ucapan</label>
         <div class="seg hanya-maju" role="group" aria-label="Spasi antarkata">
           <button type="button" id="m-rapat" aria-pressed="true" title="Tulisan baku: kata disambung tanpa spasi, konsonan akhir kata disambung pasangan">Tanpa spasi</button>
           <button type="button" id="m-spasi" aria-pressed="false" title="Kata dipisah spasi agar mudah dibaca, konsonan akhir kata diberi pangkon">Berspasi</button>
@@ -1099,6 +1110,32 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
     simpan('spasi', p ? 'ya' : 'tidak');
     tulis();
   };
+  // Tulis sesuai ucapan: bunyi peluncur y/w di antara dua vokal (setiap → setiyap). Pilihan disimpan dengan kunci
+  // bersama 'aksara-ucapan', jadi berlaku di semua halaman aksara.terus.in, termasuk editor gambar dan Dokumen.
+  {
+    const M = window.AksaraKawi, kotak = $('ucapan');
+    if (!M.aturUcapan) $('ucapan-blok').hidden = true;
+    else {
+      // Penjelasan ditaruh di catatan bawah kotak Latin (title tidak terlihat di layar sentuh). Bila mesinnya sudah
+      // menyambung i/u + vokal sejak awal (Jawa, Bali), yang dijelaskan hanya tambahan sesudah o dan é.
+      const otomatis = M.alihAksara('setiap', { ucapan: false }) === M.alihAksara('setiap', { ucapan: true });
+      const jelas = otomatis
+        ? ['Sambungan y dan w sesudah i dan u sudah otomatis. Pilihan ini menambah sambungan sesudah o dan é: doa → dowa, Koréa → Koréya', 'agar vokal sesudah o dan é juga disambung w atau y: doa → dowa, Koréa → Koréya.']
+        : ['Dua vokal yang bertemu disambung bunyi y atau w: setiap → setiyap, keluarga → keluwarga', 'agar dua vokal yang bertemu disambung bunyi y atau w: setiap → setiyap, keluarga → keluwarga.'];
+      $('ucapan-blok').title = jelas[0];
+      const cat = document.querySelector('p.cat.hanya-maju');
+      if (cat) { const sp = document.createElement('span'); sp.className = 'ucapan-cat'; sp.innerHTML = 'Centang <b>Sesuai ucapan</b> ' + jelas[1]; cat.append(sp); }
+      let awal = false;
+      try { awal = localStorage.getItem('aksara-ucapan') === 'ya'; } catch (e) {}
+      M.aturUcapan(awal); kotak.checked = awal;
+      kotak.addEventListener('change', () => {
+        M.aturUcapan(kotak.checked);
+        try { localStorage.setItem('aksara-ucapan', kotak.checked ? 'ya' : 'tidak'); } catch (e) {}
+        tulis(); window.editorAksara?.segarkan?.();
+        window.lacak?.('ucapan_ganti', { nyala: kotak.checked });
+      });
+    }
+  }
 
   // Uraian suku kata
   const urai = el => {
@@ -2335,7 +2372,6 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
 
   // Dipanggil dari tombol "Buat gambar" di alat alih aksara
   window.editorAksara = {
-    segarkan() { gambar(); },
     muat(src, opsi = {}) {
       if (!st.lapis.length) st.lapis.push(lapisBaru({ jenis: 'dua', ukuran: 84, ukuranLatin: 32 }));
       const L = st.lapis[0];
@@ -2346,7 +2382,8 @@ Bhinnêka tunggal ika tan hana dharma mangrwa.</textarea>
         L.ukuran = Math.round(L.ukuran * .9); if (L.ukuranLatin) L.ukuranLatin = Math.max(20, Math.round(L.ukuranLatin * .92));
       }
       st.pilih = 0; isiPanel(); gambar();
-    }
+    },
+    segarkan() { gambar(); }   // gambar ulang, misalnya sesudah pilihan "Tulis sesuai ucapan" diganti
   };
 
   window.editorAksara.tataTeks = tataTeks;   // dipakai juga untuk pengujian ekspor
